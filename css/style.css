@@ -44,8 +44,22 @@ button {
   --text-color: #3b2f26;
   --muted-color: #7a6a5c;
   --point-color: #b8692d;
+  --on-point-color: #ffffff;
   --line-color: #e3d7c6;
   --error-color: #d93a2b;
+}
+
+/* 다크모드일 때 바뀌는 색상 */
+body.dark {
+  --bg-color: #1f1a16;
+  --sub-bg-color: #2a231e;
+  --card-color: #352d27;
+  --text-color: #f3ece4;
+  --muted-color: #c2b5a7;
+  --point-color: #e0a065;
+  --on-point-color: #1f1a16;
+  --line-color: #4a3f37;
+  --error-color: #ff7b6e;
 }
 
 /* ===== 공통 ===== */
@@ -103,7 +117,7 @@ section {
 
 .btn-main {
   background-color: var(--point-color);
-  color: #ffffff;
+  color: var(--on-point-color);
 }
 
 .btn-main:hover {
@@ -359,7 +373,7 @@ section {
   font-size: 15px;
   font-weight: 700;
   line-height: 30px;
-  color: #ffffff;
+  color: var(--on-point-color);
 }
 
 .daily-item h3 {

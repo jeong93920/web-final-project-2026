@@ -17,3 +17,19 @@ gnbLinks.forEach(function (link) {
     menuBtn.classList.remove('active');
   });
 });
+
+// ===== 다크모드 =====
+const themeBtn = document.querySelector('#themeBtn');
+
+function toggleDark() {
+  document.body.classList.toggle('dark');
+
+  // 지금 모드에 맞게 버튼 글자 바꾸기
+  if (document.body.classList.contains('dark')) {
+    themeBtn.textContent = '라이트모드';
+  } else {
+    themeBtn.textContent = '다크모드';
+  }
+}
+
+themeBtn.addEventListener('click', toggleDark);
