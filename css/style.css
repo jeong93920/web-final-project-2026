@@ -232,3 +232,185 @@ section {
 .footer .copy {
   margin-top: 16px;
 }
+
+/* ===== about ===== */
+.about-inner {
+  display: flex;
+  align-items: center;
+}
+
+.about-img {
+  width: 50%;
+  margin-right: 60px;
+}
+
+.about-img img {
+  width: 100%;
+  height: 480px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.about-text {
+  width: 50%;
+}
+
+.about-text p {
+  margin-bottom: 14px;
+  color: var(--muted-color);
+}
+
+.about-num {
+  display: flex;
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line-color);
+}
+
+.about-num li {
+  width: 33.33%;
+  font-size: 14px;
+  color: var(--muted-color);
+}
+
+.about-num strong {
+  display: block;
+  font-family: 'Gowun Batang', serif;
+  font-size: 40px;
+  color: var(--point-color);
+}
+
+/* ===== menu ===== */
+.menu {
+  background-color: var(--sub-bg-color);
+  transition: background-color 0.3s;
+}
+
+.menu-item {
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--card-color);
+  transition: background-color 0.3s;
+}
+
+.menu-item img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.menu-info {
+  padding: 20px;
+}
+
+.menu-info h3 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.menu-info p {
+  min-height: 52px;
+  font-size: 15px;
+  color: var(--muted-color);
+}
+
+.menu-info .price {
+  display: block;
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--point-color);
+}
+
+/* ===== daily (타임라인) ===== */
+.daily {
+  text-align: center;
+}
+
+.daily-list {
+  display: flex;
+  position: relative;
+}
+
+/* 가운데 가로선 */
+.daily-list::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background-color: var(--line-color);
+}
+
+.daily-item {
+  position: relative;
+  width: 25%;
+  padding: 0 16px;
+}
+
+.daily-time {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 20px 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: var(--point-color);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+.daily-item h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.daily-item p {
+  font-size: 15px;
+  color: var(--muted-color);
+}
+
+/* ===== visit ===== */
+.visit {
+  background-color: var(--sub-bg-color);
+  transition: background-color 0.3s;
+}
+
+.visit-inner {
+  display: flex;
+  align-items: center;
+}
+
+.visit-info {
+  width: 45%;
+  margin-right: 60px;
+  padding: 40px;
+  border-radius: 20px;
+  background-color: var(--card-color);
+  transition: background-color 0.3s;
+}
+
+.visit-list {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  row-gap: 14px;
+  margin: 10px 0 30px;
+}
+
+.visit-list dt {
+  font-weight: 700;
+  color: var(--point-color);
+}
+
+.visit-img {
+  width: 55%;
+}
+
+.visit-img img {
+  width: 100%;
+  height: 420px;
+  border-radius: 20px;
+  object-fit: cover;
+}
