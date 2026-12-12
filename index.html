@@ -6,6 +6,8 @@
   <meta name="description" content="매일 새벽 천연발효종으로 빵을 굽는 동네 빵집, 밀레 베이커리입니다.">
   <meta name="keywords" content="밀레 베이커리, 동네 빵집, 천연발효종, 캄파뉴, 소금빵">
   <title>밀레 베이커리 | MILLE BAKERY</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -49,10 +51,10 @@
     <!-- 2. 브랜드 소개 -->
     <section class="about" id="about">
       <div class="inner about-inner">
-        <div class="about-img">
+        <div class="about-img" data-aos="fade-up">
           <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=900&amp;q=80" alt="나무 선반에 진열된 갓 구운 빵들">
         </div>
-        <div class="about-text">
+        <div class="about-text" data-aos="fade-up" data-aos-delay="200">
           <p class="section-label">ABOUT</p>
           <h2 class="section-title">천 번 접는 마음으로</h2>
           <p>
@@ -78,9 +80,9 @@
         <p class="section-label">SIGNATURE</p>
         <h2 class="section-title">밀레의 시그니처 메뉴</h2>
         <p class="section-desc">손님들이 가장 많이 찾는 빵들을 소개합니다.</p>
-        <div class="menu-slider">
-          <ul class="menu-list">
-            <li class="menu-item">
+        <div class="swiper menu-swiper" data-aos="fade-up">
+          <ul class="swiper-wrapper">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1549413468-cd78edb7e75c?w=600&amp;q=80" alt="겉이 바삭하게 구워진 둥근 캄파뉴">
               <div class="menu-info">
                 <h3>밀레 캄파뉴</h3>
@@ -88,7 +90,7 @@
                 <span class="price">7,500원</span>
               </div>
             </li>
-            <li class="menu-item">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?w=600&amp;q=80" alt="커피 한 잔과 함께 놓인 크루아상">
               <div class="menu-info">
                 <h3>버터 크루아상</h3>
@@ -96,7 +98,7 @@
                 <span class="price">4,200원</span>
               </div>
             </li>
-            <li class="menu-item">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1568471173242-461f0a730452?w=600&amp;q=80" alt="길게 구워진 바게트">
               <div class="menu-info">
                 <h3>전통 바게트</h3>
@@ -104,7 +106,7 @@
                 <span class="price">4,000원</span>
               </div>
             </li>
-            <li class="menu-item">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1764281469526-e1c378515e6f?w=600&amp;q=80" alt="접시에 담긴 시나몬 롤 세 개">
               <div class="menu-info">
                 <h3>시나몬 롤</h3>
@@ -112,7 +114,7 @@
                 <span class="price">4,800원</span>
               </div>
             </li>
-            <li class="menu-item">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1763390896467-1ca4a95c6261?w=600&amp;q=80" alt="잼과 크림을 곁들인 스콘">
               <div class="menu-info">
                 <h3>얼그레이 스콘</h3>
@@ -120,7 +122,7 @@
                 <span class="price">3,800원</span>
               </div>
             </li>
-            <li class="menu-item">
+            <li class="swiper-slide menu-item">
               <img src="https://images.unsplash.com/photo-1602663491496-73f07481dbea?w=600&amp;q=80" alt="생딸기를 올린 하얀 생크림 케이크">
               <div class="menu-info">
                 <h3>딸기 생크림 케이크</h3>
@@ -129,6 +131,9 @@
               </div>
             </li>
           </ul>
+          <div class="swiper-pagination"></div>
+          <button type="button" class="swiper-button-prev" aria-label="이전 메뉴"></button>
+          <button type="button" class="swiper-button-next" aria-label="다음 메뉴"></button>
         </div>
       </div>
     </section>
@@ -140,22 +145,22 @@
         <h2 class="section-title">밀레의 하루</h2>
         <p class="section-desc">빵 한 개가 진열대에 오르기까지, 밀레의 하루는 이렇게 흘러갑니다.</p>
         <ol class="daily-list">
-          <li class="daily-item">
+          <li class="daily-item" data-aos="fade-up" data-aos-delay="0">
             <span class="daily-time">05:00</span>
             <h3>반죽 성형</h3>
             <p>전날 밤부터 발효한 반죽을 하나씩 나누고 모양을 잡아요.</p>
           </li>
-          <li class="daily-item">
+          <li class="daily-item" data-aos="fade-up" data-aos-delay="150">
             <span class="daily-time">07:00</span>
             <h3>첫 굽기</h3>
             <p>캄파뉴와 바게트를 돌 오븐에 넣어 가장 먼저 구워요.</p>
           </li>
-          <li class="daily-item">
+          <li class="daily-item" data-aos="fade-up" data-aos-delay="300">
             <span class="daily-time">09:00</span>
             <h3>문 여는 시간</h3>
             <p>갓 구운 빵을 진열하고 손님을 맞이해요.</p>
           </li>
-          <li class="daily-item">
+          <li class="daily-item" data-aos="fade-up" data-aos-delay="450">
             <span class="daily-time">20:00</span>
             <h3>내일 준비</h3>
             <p>천연발효종에 밥을 주고 내일 구울 반죽을 만들어요.</p>
@@ -167,7 +172,7 @@
     <!-- 5. 매장 안내 -->
     <section class="visit" id="visit">
       <div class="inner visit-inner">
-        <div class="visit-info">
+        <div class="visit-info" data-aos="fade-up">
           <p class="section-label">VISIT</p>
           <h2 class="section-title">매장 안내</h2>
           <dl class="visit-list">
@@ -182,7 +187,7 @@
           </dl>
           <button type="button" class="btn btn-main" id="timeBtn">빵 나오는 시간 보기</button>
         </div>
-        <div class="visit-img">
+        <div class="visit-img" data-aos="zoom-in" data-aos-delay="200">
           <img src="https://images.unsplash.com/photo-1604908552986-eb22824b2150?w=900&amp;q=80" alt="유리 진열장 안에 놓인 여러 가지 빵">
         </div>
       </div>
@@ -233,6 +238,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

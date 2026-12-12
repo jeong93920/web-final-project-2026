@@ -230,6 +230,7 @@ section {
 /* ===== footer ===== */
 .footer {
   padding: 50px 0;
+  border-top: 1px solid var(--line-color);
   background-color: var(--sub-bg-color);
   font-size: 14px;
   color: var(--muted-color);
@@ -298,6 +299,34 @@ section {
 .menu {
   background-color: var(--sub-bg-color);
   transition: background-color 0.3s;
+}
+
+/* swiper */
+.menu-swiper {
+  padding-bottom: 50px;
+  --swiper-theme-color: var(--point-color);
+  --swiper-navigation-size: 28px;
+}
+
+.menu-swiper .swiper-slide {
+  height: auto;
+}
+
+.menu-swiper .swiper-button-prev,
+.menu-swiper .swiper-button-next {
+  top: 140px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--card-color);
+}
+
+.menu-swiper .swiper-pagination-bullet {
+  background-color: var(--muted-color);
+}
+
+.menu-swiper .swiper-pagination-bullet-active {
+  background-color: var(--point-color);
 }
 
 .menu-item {

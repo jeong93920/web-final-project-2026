@@ -60,3 +60,40 @@ modal.addEventListener('click', function (e) {
 if (timeBtn) {
   timeBtn.addEventListener('click', openModal);
 }
+
+// ===== 라이브러리 =====
+// AOS : 스크롤할 때 요소가 나타나는 애니메이션
+AOS.init({
+  duration: 800,
+  once: true
+});
+
+// Swiper : 메인 페이지 시그니처 메뉴 슬라이더 (메인에만 있음)
+if (document.querySelector('.menu-swiper')) {
+  const menuSwiper = new Swiper('.menu-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    },
+    // 화면 너비에 따라 보이는 개수 바꾸기
+    breakpoints: {
+      769: {
+        slidesPerView: 2
+      },
+      1025: {
+        slidesPerView: 3
+      }
+    }
+  });
+}
