@@ -33,3 +33,30 @@ function toggleDark() {
 }
 
 themeBtn.addEventListener('click', toggleDark);
+
+// ===== 모달 =====
+const modal = document.querySelector('#modal');
+const modalClose = document.querySelector('#modalClose');
+const timeBtn = document.querySelector('#timeBtn');
+
+function openModal() {
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  modal.classList.remove('show');
+}
+
+modalClose.addEventListener('click', closeModal);
+
+// 어두운 배경을 눌러도 닫히게
+modal.addEventListener('click', function (e) {
+  if (e.target === modal) {
+    closeModal();
+  }
+});
+
+// 메인 페이지에만 있는 '빵 나오는 시간 보기' 버튼
+if (timeBtn) {
+  timeBtn.addEventListener('click', openModal);
+}
