@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+/* ===== reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ===== 색상 변수 ===== */
+:root {
+  --bg-color: #faf6f0;
+  --sub-bg-color: #f1e8dc;
+  --card-color: #ffffff;
+  --text-color: #3b2f26;
+  --muted-color: #7a6a5c;
+  --point-color: #b8692d;
+  --line-color: #e3d7c6;
+  --error-color: #d93a2b;
+}
+
+/* ===== 공통 ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 100px 0;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--point-color);
+}
+
+.section-title {
+  margin: 8px 0 16px;
+  font-family: 'Gowun Batang', serif;
+  font-size: 36px;
+  line-height: 1.3;
+}
+
+.section-desc {
+  margin-bottom: 40px;
+  color: var(--muted-color);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid var(--point-color);
+  border-radius: 30px;
+  font-weight: 700;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-main {
+  background-color: var(--point-color);
+  color: #ffffff;
+}
+
+.btn-main:hover {
+  background-color: transparent;
+  color: var(--point-color);
+}
+
+.btn-line {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.btn-line:hover {
+  background-color: #ffffff;
+  color: #3b2f26;
+}
+
+/* ===== header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line-color);
+  background-color: var(--bg-color);
+  transition: background-color 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-family: 'Gowun Batang', serif;
+  font-size: 24px;
+  color: var(--point-color);
+}
+
+.logo span {
+  margin-left: 6px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--text-color);
+}
+
+.gnb-list {
+  display: flex;
+}
+
+.gnb-list li {
+  margin: 0 18px;
+}
+
+.gnb-list a {
+  font-weight: 500;
+}
+
+.gnb-list a:hover {
+  color: var(--point-color);
+}
+
+.theme-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--line-color);
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ===== hero ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: 85vh;
+  background: linear-gradient(rgba(30, 20, 10, 0.55), rgba(30, 20, 10, 0.55)),
+    url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1600&q=80') center / cover no-repeat;
+  color: #ffffff;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+.hero-sub {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.hero-title {
+  margin: 12px 0 20px;
+  font-family: 'Gowun Batang', serif;
+  font-size: 56px;
+  line-height: 1.3;
+}
+
+.hero-text {
+  margin-bottom: 36px;
+  font-size: 18px;
+}
+
+.hero-btns .btn {
+  margin-right: 10px;
+}
+
+/* ===== footer ===== */
+.footer {
+  padding: 50px 0;
+  background-color: var(--sub-bg-color);
+  font-size: 14px;
+  color: var(--muted-color);
+  transition: background-color 0.3s;
+}
+
+.footer-logo {
+  margin-bottom: 12px;
+  font-family: 'Gowun Batang', serif;
+  font-size: 20px;
+  color: var(--point-color);
+}
+
+.footer .copy {
+  margin-top: 16px;
+}
