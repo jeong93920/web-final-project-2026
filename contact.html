@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="밀레 베이커리 케이크 예약, 단체 주문, 매장 이용 문의를 남겨주세요.">
+  <meta name="keywords" content="밀레 베이커리, 문의, 케이크 예약, 단체 주문">
+  <title>문의하기 | 밀레 베이커리</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="inner header-inner">
+      <h1 class="logo"><a href="index.html">MILLE<span>BAKERY</span></a></h1>
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul class="gnb-list">
+          <li><a href="index.html#about">브랜드</a></li>
+          <li><a href="index.html#menu">메뉴</a></li>
+          <li><a href="index.html#daily">밀레의 하루</a></li>
+          <li><a href="index.html#visit">매장 안내</a></li>
+          <li><a href="contact.html" class="on">문의하기</a></li>
+        </ul>
+      </nav>
+      <div class="header-btns">
+        <button type="button" class="theme-btn" id="themeBtn">다크모드</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-visual">
+      <div class="inner">
+        <p class="section-label">CONTACT</p>
+        <h2 class="sub-title">문의하기</h2>
+        <p>케이크 예약, 단체 주문, 매장 이용 등 궁금한 점을 남겨주세요.</p>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="inner contact-inner">
+        <div class="contact-info">
+          <h3>이런 문의를 받고 있어요</h3>
+          <ul class="contact-type">
+            <li><strong>케이크 예약</strong> 최소 3일 전까지 예약해 주세요.</li>
+            <li><strong>단체 주문</strong> 빵 30개 이상은 하루 전까지 문의해 주세요.</li>
+            <li><strong>매장 이용</strong> 주차, 반려동물 동반 등 무엇이든 물어보세요.</li>
+          </ul>
+          <p class="contact-tel">
+            급한 문의는 전화로 연락 주세요.<br>
+            <strong>02-123-4567</strong>
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="#" novalidate>
+          <div class="form-row">
+            <label for="userName">이름 <span class="required">*</span></label>
+            <input type="text" id="userName" name="userName" placeholder="홍길동">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="userEmail">이메일 <span class="required">*</span></label>
+            <input type="email" id="userEmail" name="userEmail" placeholder="mille@bakery.com">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="userPhone">연락처 <span class="required">*</span></label>
+            <input type="tel" id="userPhone" name="userPhone" placeholder="010-1234-5678">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="form-row">
+            <label for="contactType">문의 유형</label>
+            <select id="contactType" name="contactType">
+              <option value="cake">케이크 예약</option>
+              <option value="group">단체 주문</option>
+              <option value="store">매장 이용</option>
+              <option value="etc">기타</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="userMessage">문의 내용 <span class="required">*</span></label>
+            <textarea id="userMessage" name="userMessage" rows="6" placeholder="문의 내용을 10자 이상 적어주세요."></textarea>
+            <p class="error-msg"></p>
+          </div>
+
+          <button type="submit" class="btn btn-main submit-btn">문의 보내기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="inner footer-inner">
+      <p class="footer-logo">MILLE BAKERY</p>
+      <p>서울시 마포구 망원로 12길 34, 1층 | 02-123-4567</p>
+      <p>화 ~ 일 09:00 - 20:00 (월요일 휴무)</p>
+      <p class="copy">&copy; 2026 MILLE BAKERY. 가상 브랜드로 만든 과제용 사이트입니다.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
