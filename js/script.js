@@ -70,6 +70,22 @@ if (timeBtn) {
   timeBtn.addEventListener('click', openModal);
 }
 
+// ===== 맨 위로 버튼 =====
+const topBtn = document.querySelector('#topBtn');
+
+// 400px 넘게 내려오면 버튼 보이기
+window.addEventListener('scroll', function () {
+  if (window.scrollY > 400) {
+    topBtn.classList.add('show');
+  } else {
+    topBtn.classList.remove('show');
+  }
+});
+
+topBtn.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 // ===== 라이브러리 =====
 // AOS : 스크롤할 때 요소가 나타나는 애니메이션
 AOS.init({
