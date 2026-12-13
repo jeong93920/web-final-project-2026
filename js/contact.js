@@ -75,3 +75,14 @@ contactForm.addEventListener('submit', function (e) {
     contactForm.reset();
   }
 });
+
+// 다시 입력하기 시작하면 빨간 에러 표시 지우기
+const formInputs = [userName, userEmail, userPhone, userMessage];
+
+formInputs.forEach(function (input) {
+  input.addEventListener('input', function () {
+    if (input.classList.contains('error')) {
+      clearError(input);
+    }
+  });
+});
