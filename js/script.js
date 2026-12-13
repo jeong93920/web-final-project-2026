@@ -41,10 +41,12 @@ const timeBtn = document.querySelector('#timeBtn');
 
 function openModal() {
   modal.classList.add('show');
+  document.body.classList.add('no-scroll'); // 모달 뒤 화면이 스크롤되지 않게
 }
 
 function closeModal() {
   modal.classList.remove('show');
+  document.body.classList.remove('no-scroll');
 }
 
 modalClose.addEventListener('click', closeModal);
@@ -52,6 +54,13 @@ modalClose.addEventListener('click', closeModal);
 // 어두운 배경을 눌러도 닫히게
 modal.addEventListener('click', function (e) {
   if (e.target === modal) {
+    closeModal();
+  }
+});
+
+// ESC 키로도 닫히게
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && modal.classList.contains('show')) {
     closeModal();
   }
 });

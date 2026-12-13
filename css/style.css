@@ -585,6 +585,10 @@ section {
 }
 
 /* ===== 모달 ===== */
+body.no-scroll {
+  overflow: hidden;
+}
+
 .modal {
   display: none;
   position: fixed;
