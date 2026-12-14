@@ -86,6 +86,23 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// ===== 헤더 숨기기 =====
+// 아래로 스크롤하면 헤더를 숨기고, 위로 올리면 다시 보여줌
+const header = document.querySelector('.header');
+let lastScroll = 0;
+
+window.addEventListener('scroll', function () {
+  const nowScroll = window.scrollY;
+
+  if (nowScroll > lastScroll && nowScroll > 100 && !gnb.classList.contains('open')) {
+    header.classList.add('hide');
+  } else {
+    header.classList.remove('hide');
+  }
+
+  lastScroll = nowScroll;
+});
+
 // ===== 마우스 커서 =====
 // 마우스가 있는 기기(PC)에서만 동작
 const cursor = document.querySelector('#cursor');
@@ -103,6 +120,21 @@ if (window.matchMedia('(pointer: fine)').matches) {
     });
     item.addEventListener('mouseleave', function () {
       cursor.classList.remove('hover');
+    });
+  });
+
+  // 버튼에 마우스를 올리면 버튼이 마우스 쪽으로 살짝 끌려옴 (자석 효과)
+  const magnetBtns = document.querySelectorAll('.btn');
+  magnetBtns.forEach(function (btn) {
+    btn.addEventListener('mousemove', function (e) {
+      const rect = btn.getBoundingClientRect();
+      // 버튼 가운데에서 마우스가 얼마나 떨어져 있는지
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.4 });
+    });
+    btn.addEventListener('mouseleave', function () {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
     });
   });
 
@@ -206,7 +238,18 @@ counts.forEach(function (el) {
   });
 });
 
-// 6) 벤토 크루아상 : 스크롤에 맞춰 빙글 돌기
+// 6) 푸터의 큰 로고가 아래에서 올라옴
+gsap.from('.footer-logo span', {
+  yPercent: 100,
+  duration: 1.2,
+  ease: 'power4.out',
+  scrollTrigger: {
+    trigger: '.footer',
+    start: 'top 85%'
+  }
+});
+
+// 7) 벤토 크루아상 : 스크롤에 맞춰 빙글 돌기
 if (document.querySelector('.bento-cut')) {
   gsap.to('.bento-cut img', {
     rotation: 360,
@@ -220,7 +263,7 @@ if (document.querySelector('.bento-cut')) {
   });
 }
 
-// 7) 오븐 타임 : PC에서는 세로 스크롤을 하면 카드가 가로로 지나감
+// 8) 오븐 타임 : PC에서는 세로 스크롤을 하면 카드가 가로로 지나감
 const dailyTrack = document.querySelector('.daily-track');
 
 if (dailyTrack) {

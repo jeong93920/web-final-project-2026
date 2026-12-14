@@ -154,11 +154,7 @@ body.dark .section-title em {
   border: 1.5px solid var(--text-color);
   border-radius: 50px;
   font-weight: 600;
-  transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .btn-main {
@@ -185,7 +181,12 @@ body.dark .section-title em {
   z-index: 100;
   border-bottom: 1px solid var(--line-color);
   background-color: var(--bg-color);
-  transition: background-color 0.4s;
+  transition: background-color 0.4s, transform 0.4s;
+}
+
+/* 아래로 스크롤할 때는 헤더를 위로 숨김 */
+.header.hide {
+  transform: translateY(-100%);
 }
 
 .header-inner {
@@ -487,6 +488,47 @@ body.dark .section-title em {
 }
 
 /* ===== about (벤토 그리드) ===== */
+.about-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.badge {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+}
+
+.badge svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 14s linear infinite;
+}
+
+.badge text {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  fill: var(--text-color);
+}
+
+.badge img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -774,7 +816,7 @@ body.dark .section-title em {
 
 .insta-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
@@ -783,6 +825,36 @@ body.dark .section-title em {
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   overflow: hidden;
+}
+
+/* 첫 번째 사진은 2칸 x 2칸으로 크게 */
+.insta-big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* 사진 대신 글자가 들어간 칸 */
+.insta-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  background-color: var(--point-color);
+  color: #141414;
+}
+
+.insta-note p {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.insta-note span {
+  font-size: 14px;
+}
+
+.insta-note::after {
+  display: none;
 }
 
 .insta-item img {
@@ -897,9 +969,15 @@ body.dark .section-title em {
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 200px;
   font-weight: 800;
-  line-height: 0.85;
+  line-height: 0.9;
   letter-spacing: -10px;
   white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 스크롤해서 푸터가 보이면 글자가 아래에서 올라옴 (JS) */
+.footer-logo span {
+  display: inline-block;
 }
 
 .footer-info {
@@ -1559,6 +1637,27 @@ body.no-scroll {
   .insta-grid {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
+  }
+
+  .insta-note {
+    padding: 16px;
+  }
+
+  .insta-note p {
+    font-size: 18px;
+  }
+
+  .insta-note span {
+    font-size: 12px;
+  }
+
+  .badge {
+    width: 100px;
+    height: 100px;
+  }
+
+  .badge img {
+    width: 46px;
   }
 
   .visit-inner {
