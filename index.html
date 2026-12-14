@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <header class="header">
@@ -215,47 +215,57 @@
       </div>
     </section>
 
-    <!-- 4. 오븐 타임 (가로 스크롤) -->
+    <!-- 4. 오븐 타임 (가로 타임라인) -->
     <section class="daily" id="daily">
       <div class="inner">
         <div class="section-head reveal">
           <p class="section-label"><span>03</span> OVEN TIME</p>
           <h2 class="section-title">오드크럼의 <em>하루</em></h2>
+          <p class="section-desc">스크롤을 내리면 새벽부터 밤까지 하루가 흘러가요.</p>
         </div>
       </div>
 
-      <ol class="daily-track">
-        <li class="daily-card">
-          <span class="daily-time">05:00</span>
-          <img src="images/sourdough.png" alt="사워도우 빵">
-          <h3>반죽 깨우기</h3>
-          <p>48시간 숙성한 반죽을 꺼내 하나씩 모양을 잡아요.</p>
-        </li>
-        <li class="daily-card">
-          <span class="daily-time">07:00</span>
-          <img src="images/croissant.png" alt="버터 크루아상">
-          <h3>첫 번째 오븐</h3>
-          <p>크루아상과 베이글이 가장 먼저 구워져 나와요.</p>
-        </li>
-        <li class="daily-card">
-          <span class="daily-time">10:00</span>
-          <img src="images/latte.png" alt="아이스 라떼">
-          <h3>문 여는 시간</h3>
-          <p>갓 구운 빵 냄새와 커피 향으로 하루를 열어요.</p>
-        </li>
-        <li class="daily-card">
-          <span class="daily-time">14:00</span>
-          <img src="images/eggtart.png" alt="에그타르트">
-          <h3>두 번째 오븐</h3>
-          <p>에그타르트, 도넛, 프레첼이 따끈하게 나와요.</p>
-        </li>
-        <li class="daily-card">
-          <span class="daily-time">21:00</span>
-          <img src="images/cookie.png" alt="초코칩 쿠키">
-          <h3>내일 준비</h3>
-          <p>남은 쿠키를 나누고, 내일 구울 반죽을 재워둬요.</p>
-        </li>
-      </ol>
+      <div class="daily-wrap">
+        <!-- 타임라인 선 : 스크롤한 만큼 노란색으로 채워짐 -->
+        <div class="daily-line"><span class="daily-progress"></span></div>
+        <ol class="daily-track">
+          <li class="daily-item">
+            <span class="daily-tag">DAWN</span>
+            <span class="daily-time">05:00</span>
+            <img src="images/sourdough.png" alt="사워도우 빵">
+            <h3>반죽 깨우기</h3>
+            <p>48시간 숙성한 반죽을 꺼내 하나씩 모양을 잡아요.</p>
+          </li>
+          <li class="daily-item">
+            <span class="daily-tag">MORNING</span>
+            <span class="daily-time">07:00</span>
+            <img src="images/croissant.png" alt="버터 크루아상">
+            <h3>첫 번째 오븐</h3>
+            <p>크루아상과 베이글이 가장 먼저 구워져 나와요.</p>
+          </li>
+          <li class="daily-item">
+            <span class="daily-tag">OPEN</span>
+            <span class="daily-time">10:00</span>
+            <img src="images/latte.png" alt="아이스 라떼">
+            <h3>문 여는 시간</h3>
+            <p>갓 구운 빵 냄새와 커피 향으로 하루를 열어요.</p>
+          </li>
+          <li class="daily-item">
+            <span class="daily-tag">AFTERNOON</span>
+            <span class="daily-time">14:00</span>
+            <img src="images/eggtart.png" alt="에그타르트">
+            <h3>두 번째 오븐</h3>
+            <p>에그타르트, 도넛, 프레첼이 따끈하게 나와요.</p>
+          </li>
+          <li class="daily-item">
+            <span class="daily-tag">NIGHT</span>
+            <span class="daily-time">21:00</span>
+            <img src="images/cookie.png" alt="초코칩 쿠키">
+            <h3>내일 준비</h3>
+            <p>남은 쿠키를 나누고, 내일 구울 반죽을 재워둬요.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <!-- 5. 인스타그램 피드 -->
@@ -372,6 +382,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/script.js?v=3"></script>
+  <script src="js/script.js?v=4"></script>
 </body>
 </html>

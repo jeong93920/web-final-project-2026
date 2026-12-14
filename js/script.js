@@ -263,30 +263,34 @@ if (document.querySelector('.bento-cut')) {
   });
 }
 
-// 8) 오븐 타임 : PC에서는 세로 스크롤을 하면 카드가 가로로 지나감
-const dailyTrack = document.querySelector('.daily-track');
+// 8) 오븐 타임 : PC에서는 세로 스크롤을 하면 타임라인이 가로로 지나가고, 선이 노랗게 채워짐
+const dailyWrap = document.querySelector('.daily-wrap');
 
-if (dailyTrack) {
+if (dailyWrap) {
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 1025px)', function () {
-    gsap.to(dailyTrack, {
-      // 트랙 전체 길이에서 화면 너비만큼 뺀 거리만큼 왼쪽으로 이동
-      x: function () {
-        return -(dailyTrack.scrollWidth - window.innerWidth);
-      },
-      ease: 'none',
+    // 타임라인 전체 길이에서 화면 너비만큼 뺀 거리
+    function getDistance() {
+      return dailyWrap.scrollWidth - window.innerWidth;
+    }
+
+    const dailyMotion = gsap.timeline({
       scrollTrigger: {
         trigger: '.daily',
         start: 'top top',
         end: function () {
-          return '+=' + (dailyTrack.scrollWidth - window.innerWidth);
+          return '+=' + getDistance();
         },
         pin: true,
         scrub: 1,
         invalidateOnRefresh: true
       }
     });
+
+    // 0초에 두 애니메이션을 같이 시작
+    dailyMotion.to(dailyWrap, { x: function () { return -getDistance(); }, ease: 'none' }, 0);
+    dailyMotion.to('.daily-progress', { scaleX: 1, ease: 'none' }, 0);
   });
 }
 
