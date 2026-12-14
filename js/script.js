@@ -86,23 +86,6 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ===== 헤더 숨기기 =====
-// 아래로 스크롤하면 헤더를 숨기고, 위로 올리면 다시 보여줌
-const header = document.querySelector('.header');
-let lastScroll = 0;
-
-window.addEventListener('scroll', function () {
-  const nowScroll = window.scrollY;
-
-  if (nowScroll > lastScroll && nowScroll > 100 && !gnb.classList.contains('open')) {
-    header.classList.add('hide');
-  } else {
-    header.classList.remove('hide');
-  }
-
-  lastScroll = nowScroll;
-});
-
 // ===== 마우스 커서 =====
 // 마우스가 있는 기기(PC)에서만 동작
 const cursor = document.querySelector('#cursor');
@@ -153,7 +136,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
 // ===== GSAP 모션 =====
 gsap.registerPlugin(ScrollTrigger);
 
-// 1) 첫 화면 : 큰 글자가 아래에서 올라오고, 빵들이 튀어나옴
+// 1) 첫 화면 : 큰 글자가 아래에서 올라오고, 빵들이 서서히 나타남
 gsap.from('.hero-title .line span, .sub-title .line span', {
   yPercent: 100,
   duration: 1.2,
@@ -162,10 +145,10 @@ gsap.from('.hero-title .line span, .sub-title .line span', {
 });
 
 gsap.from('.float-item', {
-  scale: 0,
-  rotation: -90,
+  scale: 0.6,
+  opacity: 0,
   duration: 1.2,
-  ease: 'back.out(1.7)',
+  ease: 'power3.out',
   stagger: 0.1,
   delay: 0.4
 });
@@ -181,9 +164,9 @@ window.addEventListener('mousemove', function (e) {
   floatItems.forEach(function (item) {
     const speed = item.dataset.speed;
     gsap.to(item.querySelector('img'), {
-      x: moveX * 60 * speed,
-      y: moveY * 60 * speed,
-      duration: 1
+      x: moveX * 25 * speed,
+      y: moveY * 25 * speed,
+      duration: 1.5
     });
   });
 });
@@ -191,7 +174,7 @@ window.addEventListener('mousemove', function (e) {
 // 3) 스크롤을 내리면 빵들이 각자 다른 속도로 위로 올라감
 floatItems.forEach(function (item) {
   gsap.to(item, {
-    y: -150 * item.dataset.speed,
+    y: -80 * item.dataset.speed,
     ease: 'none',
     scrollTrigger: {
       trigger: item.closest('section'),
@@ -207,7 +190,7 @@ const reveals = document.querySelectorAll('.reveal');
 
 reveals.forEach(function (el) {
   gsap.from(el, {
-    y: 60,
+    y: 30,
     opacity: 0,
     duration: 1,
     ease: 'power3.out',
@@ -249,21 +232,7 @@ gsap.from('.footer-logo span', {
   }
 });
 
-// 7) 벤토 크루아상 : 스크롤에 맞춰 빙글 돌기
-if (document.querySelector('.bento-cut')) {
-  gsap.to('.bento-cut img', {
-    rotation: 360,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: '.bento-cut',
-      start: 'top bottom',
-      end: 'bottom top',
-      scrub: true
-    }
-  });
-}
-
-// 8) 오븐 타임 : PC에서는 세로 스크롤을 하면 타임라인이 가로로 지나가고, 선이 노랗게 채워짐
+// 7) 오븐 타임 : PC에서는 세로 스크롤을 하면 타임라인이 가로로 지나가고, 선이 노랗게 채워짐
 const dailyWrap = document.querySelector('.daily-wrap');
 
 if (dailyWrap) {
