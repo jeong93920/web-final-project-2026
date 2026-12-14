@@ -92,7 +92,6 @@ const cursor = document.querySelector('#cursor');
 
 if (window.matchMedia('(pointer: fine)').matches) {
   window.addEventListener('mousemove', function (e) {
-    cursor.classList.add('show');
     gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.3 });
   });
 

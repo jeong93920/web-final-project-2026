@@ -1190,9 +1190,8 @@ body.no-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
+  width: 0;
+  height: 0;
   border-radius: 50%;
   background-color: #ffffff;
   mix-blend-mode: difference;
@@ -1201,15 +1200,12 @@ body.no-scroll {
   transition: width 0.3s, height 0.3s, margin 0.3s, opacity 0.3s;
 }
 
-.cursor.show {
-  opacity: 1;
-}
-
-/* 링크, 버튼 위에서는 커서가 커짐 */
+/* 평소에는 안 보이고, 링크·버튼 위에서만 동그라미가 나타남 */
 .cursor.hover {
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
+  opacity: 1;
 }
 
 /* 메뉴 카드 위에서는 DRAG 글자가 보임 */
@@ -1217,6 +1213,7 @@ body.no-scroll {
   width: 90px;
   height: 90px;
   margin: -45px 0 0 -45px;
+  opacity: 1;
 }
 
 .cursor.drag::after {
