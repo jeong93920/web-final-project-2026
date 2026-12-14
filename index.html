@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="매일 새벽 천연발효종으로 빵을 굽는 동네 빵집, 밀레 베이커리입니다.">
-  <meta name="keywords" content="밀레 베이커리, 동네 빵집, 천연발효종, 캄파뉴, 소금빵">
-  <title>밀레 베이커리 | MILLE BAKERY</title>
+  <meta name="description" content="성수동 골목의 베이크하우스 & 커피, 오드크럼. 매일 아침 구운 크루아상과 베이글, 오늘의 빵을 만나보세요.">
+  <meta name="keywords" content="오드크럼, ODD CRUMB, 성수동 베이커리, 성수 카페, 크루아상, 베이글">
+  <title>ODD CRUMB | 오드크럼 베이크하우스</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="inner header-inner">
-      <h1 class="logo"><a href="index.html">MILLE<span>BAKERY</span></a></h1>
+      <h1 class="logo"><a href="index.html">ODD<span>CRUMB</span></a></h1>
       <nav class="gnb" aria-label="주 메뉴">
         <ul class="gnb-list">
           <li><a href="index.html#about">브랜드</a></li>
           <li><a href="index.html#menu">메뉴</a></li>
-          <li><a href="index.html#daily">밀레의 하루</a></li>
+          <li><a href="index.html#daily">오븐 타임</a></li>
           <li><a href="index.html#visit">매장 안내</a></li>
           <li><a href="contact.html">문의하기</a></li>
         </ul>
@@ -38,157 +41,269 @@
     <!-- 1. 히어로 -->
     <section class="hero">
       <div class="inner hero-inner">
-        <p class="hero-sub">since 2019, 망원동</p>
-        <h2 class="hero-title">새벽 다섯 시,<br>오늘의 빵을 굽습니다</h2>
-        <p class="hero-text">천연발효종과 국산 밀로 천천히 만드는 동네 빵집, 밀레 베이커리입니다.</p>
-        <div class="hero-btns">
-          <a href="#menu" class="btn btn-main">메뉴 보기</a>
-          <a href="contact.html" class="btn btn-line">문의하기</a>
+        <p class="hero-label">BAKE HOUSE &amp; COFFEE — SEONGSU, SEOUL</p>
+        <h2 class="hero-title">
+          <span class="line"><span>ODD</span></span>
+          <span class="line line-2"><span>CRUMB<em>°</em></span></span>
+        </h2>
+        <div class="hero-bottom">
+          <p class="hero-desc">조금 이상하고, 꽤 맛있는.<br>성수동 골목의 작은 베이크하우스, 오드크럼입니다.</p>
+          <div class="hero-btns">
+            <a href="#menu" class="btn btn-main">메뉴 보기</a>
+            <a href="contact.html" class="btn btn-line">예약 문의</a>
+          </div>
         </div>
       </div>
+
+      <!-- 둥둥 떠다니는 누끼 빵들 -->
+      <div class="hero-items">
+        <div class="float-item item-1" data-speed="1.2"><img src="images/croissant.png" alt="결이 살아있는 버터 크루아상"></div>
+        <div class="float-item item-2" data-speed="0.8"><img src="images/donut.png" alt="핑크 글레이즈에 스프링클을 뿌린 도넛"></div>
+        <div class="float-item item-3" data-speed="1.6"><img src="images/pretzel.png" alt="소금을 뿌린 프레첼"></div>
+        <div class="float-item item-4" data-speed="0.6"><img src="images/latte.png" alt="얼음이 든 아이스 라떼"></div>
+        <div class="float-item item-5" data-speed="1"><img src="images/cookie.png" alt="초코칩이 박힌 쿠키"></div>
+      </div>
+
+      <p class="scroll-hint">SCROLL</p>
     </section>
 
-    <!-- 2. 브랜드 소개 -->
+    <!-- 흐르는 글자 띠 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-line">
+        <div class="marquee-track">
+          <span>FRESH OUT OF THE OVEN ✦ BAKE ODD, TASTE GOOD ✦ SEONGSU ✦&nbsp;</span>
+          <span>FRESH OUT OF THE OVEN ✦ BAKE ODD, TASTE GOOD ✦ SEONGSU ✦&nbsp;</span>
+        </div>
+      </div>
+      <div class="marquee-line reverse">
+        <div class="marquee-track">
+          <span>CROISSANT ✦ BAGEL ✦ DONUT ✦ PRETZEL ✦ EGG TART ✦ COFFEE ✦&nbsp;</span>
+          <span>CROISSANT ✦ BAGEL ✦ DONUT ✦ PRETZEL ✦ EGG TART ✦ COFFEE ✦&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 브랜드 소개 (벤토 그리드) -->
     <section class="about" id="about">
-      <div class="inner about-inner">
-        <div class="about-img" data-aos="fade-up">
-          <img src="https://images.unsplash.com/photo-1568254183919-78a4f43a2877?w=900&amp;q=80" alt="나무 선반에 진열된 갓 구운 빵들">
+      <div class="inner">
+        <div class="section-head reveal">
+          <p class="section-label"><span>01</span> ABOUT</p>
+          <h2 class="section-title">평범한 빵은<br><em>굽지 않아요.</em></h2>
         </div>
-        <div class="about-text" data-aos="fade-up" data-aos-delay="200">
-          <p class="section-label">ABOUT</p>
-          <h2 class="section-title">천 번 접는 마음으로</h2>
-          <p>
-            '밀레(mille)'는 프랑스어로 천이라는 뜻이에요. 크루아상 반죽을 수없이 접어 결을 만들듯,
-            작은 과정 하나도 대충 넘기지 않고 빵을 굽겠다는 마음을 이름에 담았습니다.
-          </p>
-          <p>
-            밀레의 빵은 직접 키운 천연발효종으로 18시간 동안 천천히 발효해요.
-            속이 편하고, 다음 날 먹어도 맛있는 빵을 만드는 것이 저희의 목표입니다.
-          </p>
-          <ul class="about-num">
-            <li><strong>18</strong>시간 저온 발효</li>
-            <li><strong>100</strong>% 국산 밀 사용</li>
-            <li><strong>32</strong>가지 매일 굽는 빵</li>
-          </ul>
+
+        <div class="bento">
+          <div class="bento-item bento-photo reveal">
+            <img src="https://images.unsplash.com/photo-1579341560277-4dfaddaf6e98?w=900&amp;q=80" alt="하얀 벽과 나무 테이블이 있는 밝은 매장 내부">
+            <p class="bento-tag">OUR STORE</p>
+          </div>
+          <div class="bento-item bento-text reveal">
+            <p class="bento-title">ODD = 이상한, 특별한</p>
+            <p>
+              오드크럼은 '이상한 빵 부스러기'라는 뜻이에요. 익숙한 빵을 조금 다르게 굽는 걸 좋아합니다.
+              버터를 세 번 접은 크루아상, 쫀득하게 데친 베이글처럼 매일 아침 작은 실험을 해요.
+            </p>
+          </div>
+          <div class="bento-item bento-num reveal">
+            <p><strong class="count" data-count="48">0</strong><span>시간</span></p>
+            <p class="num-text">천천히 저온 숙성한 반죽</p>
+          </div>
+          <div class="bento-item bento-num reveal">
+            <p><strong class="count" data-count="100">0</strong><span>%</span></p>
+            <p class="num-text">프랑스산 고메 버터만 사용</p>
+          </div>
+          <div class="bento-item bento-cut reveal">
+            <img src="images/croissant.png" alt="버터 크루아상">
+            <p>Butter, butter,<br><em>more butter.</em></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 시그니처 메뉴 -->
+    <!-- 3. 시그니처 메뉴 (Swiper) -->
     <section class="menu" id="menu">
       <div class="inner">
-        <p class="section-label">SIGNATURE</p>
-        <h2 class="section-title">밀레의 시그니처 메뉴</h2>
-        <p class="section-desc">손님들이 가장 많이 찾는 빵들을 소개합니다.</p>
-        <div class="swiper menu-swiper" data-aos="fade-up">
-          <ul class="swiper-wrapper">
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1549413468-cd78edb7e75c?w=600&amp;q=80" alt="겉이 바삭하게 구워진 둥근 캄파뉴">
-              <div class="menu-info">
-                <h3>밀레 캄파뉴</h3>
-                <p>천연발효종으로 18시간 발효한 밀레의 기본 빵</p>
-                <span class="price">7,500원</span>
-              </div>
-            </li>
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1763647872237-c76e660cf38b?w=600&amp;q=80" alt="커피 한 잔과 함께 놓인 크루아상">
-              <div class="menu-info">
-                <h3>버터 크루아상</h3>
-                <p>프랑스산 버터로 27겹을 접어 결이 살아있는 크루아상</p>
-                <span class="price">4,200원</span>
-              </div>
-            </li>
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1568471173242-461f0a730452?w=600&amp;q=80" alt="길게 구워진 바게트">
-              <div class="menu-info">
-                <h3>전통 바게트</h3>
-                <p>밀가루, 물, 소금, 효모만 넣어 구운 담백한 바게트</p>
-                <span class="price">4,000원</span>
-              </div>
-            </li>
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1764281469526-e1c378515e6f?w=600&amp;q=80" alt="접시에 담긴 시나몬 롤 세 개">
-              <div class="menu-info">
-                <h3>시나몬 롤</h3>
-                <p>시나몬 설탕을 듬뿍 말아 크림치즈 아이싱을 올린 빵</p>
-                <span class="price">4,800원</span>
-              </div>
-            </li>
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1763390896467-1ca4a95c6261?w=600&amp;q=80" alt="잼과 크림을 곁들인 스콘">
-              <div class="menu-info">
-                <h3>얼그레이 스콘</h3>
-                <p>얼그레이 찻잎을 넣고 수제 딸기잼을 곁들인 스콘</p>
-                <span class="price">3,800원</span>
-              </div>
-            </li>
-            <li class="swiper-slide menu-item">
-              <img src="https://images.unsplash.com/photo-1602663491496-73f07481dbea?w=600&amp;q=80" alt="생딸기를 올린 하얀 생크림 케이크">
-              <div class="menu-info">
-                <h3>딸기 생크림 케이크</h3>
-                <p>제철 딸기와 우유 생크림으로 만든 예약 케이크</p>
-                <span class="price">38,000원</span>
-              </div>
-            </li>
-          </ul>
-          <div class="swiper-pagination"></div>
-          <button type="button" class="swiper-button-prev" aria-label="이전 메뉴"></button>
-          <button type="button" class="swiper-button-next" aria-label="다음 메뉴"></button>
+        <div class="section-head reveal">
+          <p class="section-label"><span>02</span> MENU</p>
+          <h2 class="section-title">오늘의 <em>오드</em> 메뉴</h2>
+          <p class="section-desc">옆으로 넘겨서 구경해 보세요.</p>
         </div>
       </div>
-    </section>
 
-    <!-- 4. 밀레의 하루 -->
-    <section class="daily" id="daily">
-      <div class="inner">
-        <p class="section-label">DAILY</p>
-        <h2 class="section-title">밀레의 하루</h2>
-        <p class="section-desc">빵 한 개가 진열대에 오르기까지, 밀레의 하루는 이렇게 흘러갑니다.</p>
-        <ol class="daily-list">
-          <li class="daily-item" data-aos="fade-up" data-aos-delay="0">
-            <span class="daily-time">05:00</span>
-            <h3>반죽 성형</h3>
-            <p>전날 밤부터 발효한 반죽을 하나씩 나누고 모양을 잡아요.</p>
+      <div class="swiper menu-swiper">
+        <ul class="swiper-wrapper">
+          <li class="swiper-slide menu-card bg-butter">
+            <span class="menu-tag">BEST</span>
+            <img src="images/croissant.png" alt="결이 살아있는 버터 크루아상">
+            <div class="menu-info">
+              <h3>트리플 버터 크루아상</h3>
+              <p>Triple Butter Croissant</p>
+              <span class="price">4,800</span>
+            </div>
           </li>
-          <li class="daily-item" data-aos="fade-up" data-aos-delay="150">
-            <span class="daily-time">07:00</span>
-            <h3>첫 굽기</h3>
-            <p>캄파뉴와 바게트를 돌 오븐에 넣어 가장 먼저 구워요.</p>
+          <li class="swiper-slide menu-card bg-sky">
+            <span class="menu-tag">NEW</span>
+            <img src="images/bagel.png" alt="참깨와 검은깨를 뿌린 베이글">
+            <div class="menu-info">
+              <h3>블랙 세서미 베이글</h3>
+              <p>Black Sesame Bagel</p>
+              <span class="price">4,200</span>
+            </div>
           </li>
-          <li class="daily-item" data-aos="fade-up" data-aos-delay="300">
-            <span class="daily-time">09:00</span>
-            <h3>문 여는 시간</h3>
-            <p>갓 구운 빵을 진열하고 손님을 맞이해요.</p>
+          <li class="swiper-slide menu-card bg-pink">
+            <img src="images/donut.png" alt="핑크 글레이즈에 스프링클을 뿌린 도넛">
+            <div class="menu-info">
+              <h3>핑크 스프링클 도넛</h3>
+              <p>Pink Sprinkle Donut</p>
+              <span class="price">3,900</span>
+            </div>
           </li>
-          <li class="daily-item" data-aos="fade-up" data-aos-delay="450">
-            <span class="daily-time">20:00</span>
-            <h3>내일 준비</h3>
-            <p>천연발효종에 밥을 주고 내일 구울 반죽을 만들어요.</p>
+          <li class="swiper-slide menu-card bg-peach">
+            <img src="images/pretzel.png" alt="소금을 뿌린 프레첼">
+            <div class="menu-info">
+              <h3>솔트 버터 프레첼</h3>
+              <p>Salt Butter Pretzel</p>
+              <span class="price">4,500</span>
+            </div>
           </li>
-        </ol>
+          <li class="swiper-slide menu-card bg-butter">
+            <span class="menu-tag">BEST</span>
+            <img src="images/eggtart.png" alt="윗면이 그을린 에그타르트">
+            <div class="menu-info">
+              <h3>크림 브륄레 에그타르트</h3>
+              <p>Crème Brûlée Egg Tart</p>
+              <span class="price">3,800</span>
+            </div>
+          </li>
+          <li class="swiper-slide menu-card bg-sage">
+            <img src="images/sourdough.png" alt="겉이 단단하게 구워진 사워도우 빵">
+            <div class="menu-info">
+              <h3>48시간 사워도우</h3>
+              <p>48h Sourdough</p>
+              <span class="price">8,500</span>
+            </div>
+          </li>
+          <li class="swiper-slide menu-card bg-lilac">
+            <img src="images/cookie.png" alt="초코칩이 박힌 쿠키">
+            <div class="menu-info">
+              <h3>오드 초코청크 쿠키</h3>
+              <p>Odd Choco Chunk Cookie</p>
+              <span class="price">3,500</span>
+            </div>
+          </li>
+          <li class="swiper-slide menu-card bg-sky">
+            <img src="images/latte.png" alt="얼음이 든 아이스 라떼">
+            <div class="menu-info">
+              <h3>크럼 아이스 라떼</h3>
+              <p>Crumb Iced Latte</p>
+              <span class="price">5,500</span>
+            </div>
+          </li>
+        </ul>
+        <div class="swiper-scrollbar"></div>
       </div>
     </section>
 
-    <!-- 5. 매장 안내 -->
+    <!-- 4. 오븐 타임 (가로 스크롤) -->
+    <section class="daily" id="daily">
+      <div class="inner">
+        <div class="section-head reveal">
+          <p class="section-label"><span>03</span> OVEN TIME</p>
+          <h2 class="section-title">오드크럼의 <em>하루</em></h2>
+        </div>
+      </div>
+
+      <ol class="daily-track">
+        <li class="daily-card">
+          <span class="daily-time">05:00</span>
+          <img src="images/sourdough.png" alt="사워도우 빵">
+          <h3>반죽 깨우기</h3>
+          <p>48시간 숙성한 반죽을 꺼내 하나씩 모양을 잡아요.</p>
+        </li>
+        <li class="daily-card">
+          <span class="daily-time">07:00</span>
+          <img src="images/croissant.png" alt="버터 크루아상">
+          <h3>첫 번째 오븐</h3>
+          <p>크루아상과 베이글이 가장 먼저 구워져 나와요.</p>
+        </li>
+        <li class="daily-card">
+          <span class="daily-time">10:00</span>
+          <img src="images/latte.png" alt="아이스 라떼">
+          <h3>문 여는 시간</h3>
+          <p>갓 구운 빵 냄새와 커피 향으로 하루를 열어요.</p>
+        </li>
+        <li class="daily-card">
+          <span class="daily-time">14:00</span>
+          <img src="images/eggtart.png" alt="에그타르트">
+          <h3>두 번째 오븐</h3>
+          <p>에그타르트, 도넛, 프레첼이 따끈하게 나와요.</p>
+        </li>
+        <li class="daily-card">
+          <span class="daily-time">21:00</span>
+          <img src="images/cookie.png" alt="초코칩 쿠키">
+          <h3>내일 준비</h3>
+          <p>남은 쿠키를 나누고, 내일 구울 반죽을 재워둬요.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. 인스타그램 피드 -->
+    <section class="insta">
+      <div class="inner">
+        <div class="section-head insta-head reveal">
+          <p class="section-label"><span>04</span> INSTAGRAM</p>
+          <h2 class="section-title">@oddcrumb<em>.seongsu</em></h2>
+          <p class="section-desc">손님들이 남겨준 오드크럼의 순간들</p>
+        </div>
+
+        <ul class="insta-grid">
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1759303380903-11154bc5d5bf?w=600&amp;q=80" alt="종이 위에 놓인 크루아상">
+            <span class="insta-like">♥ 1,204</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1556216700-7b0f3a2e3625?w=600&amp;q=80" alt="꽃 옆에 놓인 라떼 한 잔">
+            <span class="insta-like">♥ 986</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1612366747681-e4ca6992b1e9?w=600&amp;q=80" alt="접시에 담긴 크루아상 두 개">
+            <span class="insta-like">♥ 2,311</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&amp;q=80" alt="크루아상과 라떼가 놓인 테이블">
+            <span class="insta-like">♥ 1,758</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1661750646636-d9a565c6c55c?w=600&amp;q=80" alt="커피 잔 옆에 놓인 페이스트리">
+            <span class="insta-like">♥ 842</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1693540553111-f66c59eb2459?w=600&amp;q=80" alt="창가 테이블에 놓인 빵과 커피">
+            <span class="insta-like">♥ 1,430</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 매장 안내 -->
     <section class="visit" id="visit">
       <div class="inner visit-inner">
-        <div class="visit-info" data-aos="fade-up">
-          <p class="section-label">VISIT</p>
-          <h2 class="section-title">매장 안내</h2>
+        <div class="visit-info reveal">
+          <p class="section-label"><span>05</span> VISIT</p>
+          <h2 class="visit-title">Come by,<br><em>stay odd.</em></h2>
           <dl class="visit-list">
             <dt>주소</dt>
-            <dd>서울시 마포구 망원로 12길 34, 1층</dd>
+            <dd>서울시 성동구 연무장길 00, 1층</dd>
             <dt>영업시간</dt>
-            <dd>화 ~ 일 09:00 - 20:00</dd>
+            <dd>매일 10:00 - 21:00 (빵 소진 시 마감)</dd>
             <dt>휴무일</dt>
-            <dd>매주 월요일</dd>
+            <dd>매주 화요일</dd>
             <dt>전화</dt>
-            <dd>02-123-4567</dd>
+            <dd>02-000-0000</dd>
           </dl>
           <button type="button" class="btn btn-main" id="timeBtn">빵 나오는 시간 보기</button>
         </div>
-        <div class="visit-img" data-aos="zoom-in" data-aos-delay="200">
-          <img src="https://images.unsplash.com/photo-1604908552986-eb22824b2150?w=900&amp;q=80" alt="유리 진열장 안에 놓인 여러 가지 빵">
+        <div class="visit-img reveal">
+          <img src="https://images.unsplash.com/photo-1634020016130-ab5eca714e69?w=900&amp;q=80" alt="하얀 테이블과 초록 식물이 있는 카페 내부">
         </div>
       </div>
     </section>
@@ -196,22 +311,27 @@
 
   <footer class="footer">
     <div class="inner footer-inner">
-      <p class="footer-logo">MILLE BAKERY</p>
-      <p>서울시 마포구 망원로 12길 34, 1층 | 02-123-4567</p>
-      <p>화 ~ 일 09:00 - 20:00 (월요일 휴무)</p>
-      <p class="copy">&copy; 2026 MILLE BAKERY. 가상 브랜드로 만든 과제용 사이트입니다.</p>
+      <p class="footer-logo">ODD CRUMB°</p>
+      <div class="footer-info">
+        <p>서울시 성동구 연무장길 00, 1층 | 02-000-0000</p>
+        <p>매일 10:00 - 21:00 (화요일 휴무)</p>
+        <p class="copy">&copy; 2026 ODD CRUMB. 가상 브랜드로 만든 과제용 사이트입니다.</p>
+      </div>
     </div>
   </footer>
 
   <!-- 맨 위로 가기 버튼 -->
   <button type="button" class="top-btn" id="topBtn" aria-label="맨 위로 가기">TOP</button>
 
+  <!-- 마우스를 따라다니는 커서 -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
   <!-- 빵 나오는 시간 모달 -->
   <div class="modal" id="modal">
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <h2 class="modal-title" id="modalTitle">오늘 빵 나오는 시간</h2>
+      <h2 class="modal-title" id="modalTitle">오늘의 오븐 타임</h2>
       <table class="time-table">
-        <caption>요일과 상관없이 매일 같은 시간에 나와요.</caption>
+        <caption>매일 같은 시간에 따끈하게 나와요.</caption>
         <thead>
           <tr>
             <th scope="col">시간</th>
@@ -220,20 +340,20 @@
         </thead>
         <tbody>
           <tr>
-            <td>09:00</td>
-            <td>캄파뉴, 바게트, 버터 크루아상</td>
+            <td>10:00</td>
+            <td>트리플 버터 크루아상, 블랙 세서미 베이글</td>
           </tr>
           <tr>
-            <td>11:00</td>
-            <td>시나몬 롤, 얼그레이 스콘</td>
+            <td>12:00</td>
+            <td>48시간 사워도우, 오드 초코청크 쿠키</td>
           </tr>
           <tr>
             <td>14:00</td>
-            <td>소금빵, 앙버터</td>
+            <td>크림 브륄레 에그타르트, 핑크 스프링클 도넛</td>
           </tr>
           <tr>
             <td>16:00</td>
-            <td>바게트 2차, 크루아상 2차</td>
+            <td>솔트 버터 프레첼, 크루아상 2차</td>
           </tr>
         </tbody>
       </table>
@@ -241,8 +361,9 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
