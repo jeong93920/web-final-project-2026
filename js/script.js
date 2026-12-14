@@ -86,39 +86,178 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ===== 라이브러리 =====
-// AOS : 스크롤할 때 요소가 나타나는 애니메이션
-AOS.init({
-  duration: 800,
-  once: true
+// ===== 마우스 커서 =====
+// 마우스가 있는 기기(PC)에서만 동작
+const cursor = document.querySelector('#cursor');
+
+if (window.matchMedia('(pointer: fine)').matches) {
+  window.addEventListener('mousemove', function (e) {
+    cursor.classList.add('show');
+    gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.3 });
+  });
+
+  // 링크, 버튼 위에 올리면 커서 크게
+  const hoverTargets = document.querySelectorAll('a, button');
+  hoverTargets.forEach(function (item) {
+    item.addEventListener('mouseenter', function () {
+      cursor.classList.add('hover');
+    });
+    item.addEventListener('mouseleave', function () {
+      cursor.classList.remove('hover');
+    });
+  });
+
+  // 메뉴 카드 위에서는 DRAG 표시
+  const menuCards = document.querySelectorAll('.menu-card');
+  menuCards.forEach(function (card) {
+    card.addEventListener('mouseenter', function () {
+      cursor.classList.add('drag');
+    });
+    card.addEventListener('mouseleave', function () {
+      cursor.classList.remove('drag');
+    });
+  });
+}
+
+// ===== GSAP 모션 =====
+gsap.registerPlugin(ScrollTrigger);
+
+// 1) 첫 화면 : 큰 글자가 아래에서 올라오고, 빵들이 튀어나옴
+gsap.from('.hero-title .line span, .sub-title .line span', {
+  yPercent: 100,
+  duration: 1.2,
+  ease: 'power4.out',
+  stagger: 0.15
 });
 
-// Swiper : 메인 페이지 시그니처 메뉴 슬라이더 (메인에만 있음)
+gsap.from('.float-item', {
+  scale: 0,
+  rotation: -90,
+  duration: 1.2,
+  ease: 'back.out(1.7)',
+  stagger: 0.1,
+  delay: 0.4
+});
+
+// 2) 마우스를 움직이면 빵들이 조금씩 다른 거리로 따라 움직임
+const floatItems = document.querySelectorAll('.float-item');
+
+window.addEventListener('mousemove', function (e) {
+  // 화면 가운데를 0으로 해서 -0.5 ~ 0.5 사이 값
+  const moveX = e.clientX / window.innerWidth - 0.5;
+  const moveY = e.clientY / window.innerHeight - 0.5;
+
+  floatItems.forEach(function (item) {
+    const speed = item.dataset.speed;
+    gsap.to(item.querySelector('img'), {
+      x: moveX * 60 * speed,
+      y: moveY * 60 * speed,
+      duration: 1
+    });
+  });
+});
+
+// 3) 스크롤을 내리면 빵들이 각자 다른 속도로 위로 올라감
+floatItems.forEach(function (item) {
+  gsap.to(item, {
+    y: -150 * item.dataset.speed,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: item.closest('section'),
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+});
+
+// 4) .reveal 요소들이 화면에 들어오면 아래에서 올라오며 나타남
+const reveals = document.querySelectorAll('.reveal');
+
+reveals.forEach(function (el) {
+  gsap.from(el, {
+    y: 60,
+    opacity: 0,
+    duration: 1,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 88%'
+    }
+  });
+});
+
+// 5) 숫자가 0부터 올라가는 카운트
+const counts = document.querySelectorAll('.count');
+
+counts.forEach(function (el) {
+  const number = { value: 0 };
+
+  gsap.to(number, {
+    value: el.dataset.count,
+    duration: 2,
+    ease: 'power2.out',
+    scrollTrigger: {
+      trigger: el,
+      start: 'top 85%'
+    },
+    onUpdate: function () {
+      el.textContent = Math.round(number.value);
+    }
+  });
+});
+
+// 6) 벤토 크루아상 : 스크롤에 맞춰 빙글 돌기
+if (document.querySelector('.bento-cut')) {
+  gsap.to('.bento-cut img', {
+    rotation: 360,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '.bento-cut',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: true
+    }
+  });
+}
+
+// 7) 오븐 타임 : PC에서는 세로 스크롤을 하면 카드가 가로로 지나감
+const dailyTrack = document.querySelector('.daily-track');
+
+if (dailyTrack) {
+  const mm = gsap.matchMedia();
+
+  mm.add('(min-width: 1025px)', function () {
+    gsap.to(dailyTrack, {
+      // 트랙 전체 길이에서 화면 너비만큼 뺀 거리만큼 왼쪽으로 이동
+      x: function () {
+        return -(dailyTrack.scrollWidth - window.innerWidth);
+      },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.daily',
+        start: 'top top',
+        end: function () {
+          return '+=' + (dailyTrack.scrollWidth - window.innerWidth);
+        },
+        pin: true,
+        scrub: 1,
+        invalidateOnRefresh: true
+      }
+    });
+  });
+}
+
+// ===== Swiper : 메뉴 카드 슬라이더 (메인에만 있음) =====
 if (document.querySelector('.menu-swiper')) {
   const menuSwiper = new Swiper('.menu-swiper', {
-    slidesPerView: 1,
+    slidesPerView: 'auto',
     spaceBetween: 20,
-    loop: true,
-    autoplay: {
-      delay: 3000,
-      disableOnInteraction: false
-    },
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev'
-    },
-    // 화면 너비에 따라 보이는 개수 바꾸기
-    breakpoints: {
-      769: {
-        slidesPerView: 2
-      },
-      1025: {
-        slidesPerView: 3
-      }
+    freeMode: true,
+    grabCursor: true,
+    scrollbar: {
+      el: '.swiper-scrollbar',
+      draggable: true
     }
   });
 }
