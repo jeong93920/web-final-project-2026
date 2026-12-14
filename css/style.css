@@ -401,24 +401,39 @@ body.dark .section-title em {
 
 /* ===== 흐르는 글자 띠 ===== */
 .marquee {
+  padding: 40px 0;
   overflow: hidden;
 }
 
 .marquee-line {
+  width: 110%;
+  margin-left: -5%;
   padding: 14px 0;
   background-color: var(--point-color);
   color: #141414;
+  transform: rotate(-2deg);
+}
+
+.marquee-line.reverse {
+  margin-top: -6px;
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  transform: rotate(2deg);
 }
 
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-line.reverse .marquee-track {
+  animation-direction: reverse;
 }
 
 .marquee-track span {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -1543,7 +1558,7 @@ body.no-scroll {
   }
 
   .marquee-track span {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .bento {
