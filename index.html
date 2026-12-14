@@ -86,9 +86,21 @@
     <!-- 2. 브랜드 소개 (벤토 그리드) -->
     <section class="about" id="about">
       <div class="inner">
-        <div class="section-head reveal">
-          <p class="section-label"><span>01</span> ABOUT</p>
-          <h2 class="section-title">평범한 빵은<br><em>굽지 않아요.</em></h2>
+        <div class="section-head about-head reveal">
+          <div>
+            <p class="section-label"><span>01</span> ABOUT</p>
+            <h2 class="section-title">평범한 빵은<br><em>굽지 않아요.</em></h2>
+          </div>
+          <!-- 빙글빙글 도는 원형 글자 배지 -->
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <path id="circlePath" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"></path>
+              </defs>
+              <text><textPath href="#circlePath">FRESH BAKED DAILY ✦ SEONGSU ✦ ODD CRUMB ✦</textPath></text>
+            </svg>
+            <img src="images/croissant.png" alt="">
+          </div>
         </div>
 
         <div class="bento">
@@ -256,29 +268,25 @@
         </div>
 
         <ul class="insta-grid">
-          <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1759303380903-11154bc5d5bf?w=600&amp;q=80" alt="종이 위에 놓인 크루아상">
-            <span class="insta-like">♥ 1,204</span>
-          </li>
-          <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1556216700-7b0f3a2e3625?w=600&amp;q=80" alt="꽃 옆에 놓인 라떼 한 잔">
-            <span class="insta-like">♥ 986</span>
-          </li>
-          <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1612366747681-e4ca6992b1e9?w=600&amp;q=80" alt="접시에 담긴 크루아상 두 개">
+          <li class="insta-item insta-big reveal">
+            <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=900&amp;q=80" alt="나뭇잎 그림자가 비치는 하얀 테이블 위의 커피">
             <span class="insta-like">♥ 2,311</span>
           </li>
           <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&amp;q=80" alt="크루아상과 라떼가 놓인 테이블">
+            <img src="https://images.unsplash.com/photo-1498099916438-d96f52d0c7ff?w=600&amp;q=80" alt="하얀 접시에 담긴 크루아상들">
+            <span class="insta-like">♥ 1,204</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1643049441485-2b0beadbead4?w=600&amp;q=80" alt="크림치즈를 바른 베이글">
+            <span class="insta-like">♥ 986</span>
+          </li>
+          <li class="insta-item reveal">
+            <img src="https://images.unsplash.com/photo-1759363580278-058211df7102?w=600&amp;q=80" alt="분홍빛 그림자 속 말차 라떼">
             <span class="insta-like">♥ 1,758</span>
           </li>
-          <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1661750646636-d9a565c6c55c?w=600&amp;q=80" alt="커피 잔 옆에 놓인 페이스트리">
-            <span class="insta-like">♥ 842</span>
-          </li>
-          <li class="insta-item reveal">
-            <img src="https://images.unsplash.com/photo-1693540553111-f66c59eb2459?w=600&amp;q=80" alt="창가 테이블에 놓인 빵과 커피">
-            <span class="insta-like">♥ 1,430</span>
+          <li class="insta-item insta-note reveal">
+            <p>#오드크럼<br>#성수카페</p>
+            <span>태그해 주시면<br>여기에 소개해 드려요 ✦</span>
           </li>
         </ul>
       </div>
@@ -311,7 +319,7 @@
 
   <footer class="footer">
     <div class="inner footer-inner">
-      <p class="footer-logo">ODD CRUMB°</p>
+      <p class="footer-logo"><span>ODD CRUMB°</span></p>
       <div class="footer-info">
         <p>서울시 성동구 연무장길 00, 1층 | 02-000-0000</p>
         <p>매일 10:00 - 21:00 (화요일 휴무)</p>
