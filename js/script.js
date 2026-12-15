@@ -86,53 +86,6 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ===== 마우스 커서 =====
-// 마우스가 있는 기기(PC)에서만 동작
-const cursor = document.querySelector('#cursor');
-
-if (window.matchMedia('(pointer: fine)').matches) {
-  window.addEventListener('mousemove', function (e) {
-    gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.3 });
-  });
-
-  // 링크, 버튼 위에 올리면 커서 크게
-  const hoverTargets = document.querySelectorAll('a, button');
-  hoverTargets.forEach(function (item) {
-    item.addEventListener('mouseenter', function () {
-      cursor.classList.add('hover');
-    });
-    item.addEventListener('mouseleave', function () {
-      cursor.classList.remove('hover');
-    });
-  });
-
-  // 버튼에 마우스를 올리면 버튼이 마우스 쪽으로 살짝 끌려옴 (자석 효과)
-  const magnetBtns = document.querySelectorAll('.btn');
-  magnetBtns.forEach(function (btn) {
-    btn.addEventListener('mousemove', function (e) {
-      const rect = btn.getBoundingClientRect();
-      // 버튼 가운데에서 마우스가 얼마나 떨어져 있는지
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.4 });
-    });
-    btn.addEventListener('mouseleave', function () {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
-    });
-  });
-
-  // 메뉴 카드 위에서는 DRAG 표시
-  const menuCards = document.querySelectorAll('.menu-card');
-  menuCards.forEach(function (card) {
-    card.addEventListener('mouseenter', function () {
-      cursor.classList.add('drag');
-    });
-    card.addEventListener('mouseleave', function () {
-      cursor.classList.remove('drag');
-    });
-  });
-}
-
 // ===== GSAP 모션 =====
 gsap.registerPlugin(ScrollTrigger);
 
@@ -153,25 +106,9 @@ gsap.from('.float-item', {
   delay: 0.4
 });
 
-// 2) 마우스를 움직이면 빵들이 조금씩 다른 거리로 따라 움직임
+// 2) 스크롤을 내리면 빵들이 각자 다른 속도(data-speed)로 위로 올라감
 const floatItems = document.querySelectorAll('.float-item');
 
-window.addEventListener('mousemove', function (e) {
-  // 화면 가운데를 0으로 해서 -0.5 ~ 0.5 사이 값
-  const moveX = e.clientX / window.innerWidth - 0.5;
-  const moveY = e.clientY / window.innerHeight - 0.5;
-
-  floatItems.forEach(function (item) {
-    const speed = item.dataset.speed;
-    gsap.to(item.querySelector('img'), {
-      x: moveX * 25 * speed,
-      y: moveY * 25 * speed,
-      duration: 1.5
-    });
-  });
-});
-
-// 3) 스크롤을 내리면 빵들이 각자 다른 속도로 위로 올라감
 floatItems.forEach(function (item) {
   gsap.to(item, {
     y: -80 * item.dataset.speed,
@@ -185,7 +122,7 @@ floatItems.forEach(function (item) {
   });
 });
 
-// 4) .reveal 요소들이 화면에 들어오면 아래에서 올라오며 나타남
+// 3) .reveal 요소들이 화면에 들어오면 아래에서 올라오며 나타남
 const reveals = document.querySelectorAll('.reveal');
 
 reveals.forEach(function (el) {
@@ -201,7 +138,7 @@ reveals.forEach(function (el) {
   });
 });
 
-// 5) 숫자가 0부터 올라가는 카운트
+// 4) 숫자가 0부터 올라가는 카운트
 const counts = document.querySelectorAll('.count');
 
 counts.forEach(function (el) {
@@ -221,7 +158,7 @@ counts.forEach(function (el) {
   });
 });
 
-// 6) 푸터의 큰 로고가 아래에서 올라옴
+// 5) 푸터의 큰 로고가 아래에서 올라옴
 gsap.from('.footer-logo span', {
   yPercent: 100,
   duration: 1.2,
@@ -232,7 +169,7 @@ gsap.from('.footer-logo span', {
   }
 });
 
-// 7) 오븐 타임 : PC에서는 세로 스크롤을 하면 타임라인이 가로로 지나가고, 선이 노랗게 채워짐
+// 6) 오븐 타임 : PC에서는 세로 스크롤을 하면 타임라인이 가로로 지나가고, 선이 노랗게 채워짐
 const dailyWrap = document.querySelector('.daily-wrap');
 
 if (dailyWrap) {

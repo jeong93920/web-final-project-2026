@@ -1225,49 +1225,6 @@ body.no-scroll {
   transform: translateY(0);
 }
 
-/* ===== 마우스 커서 ===== */
-.cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background-color: #ffffff;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  opacity: 0;
-  transition: width 0.3s, height 0.3s, margin 0.3s, opacity 0.3s;
-}
-
-/* 평소에는 안 보이고, 링크·버튼 위에서만 동그라미가 나타남 */
-.cursor.hover {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  opacity: 1;
-}
-
-/* 메뉴 카드 위에서는 DRAG 글자가 보임 */
-.cursor.drag {
-  width: 90px;
-  height: 90px;
-  margin: -45px 0 0 -45px;
-  opacity: 1;
-}
-
-.cursor.drag::after {
-  content: 'DRAG';
-  color: #000000;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-}
-
 /* ===== 햄버거 버튼 모양 ===== */
 .menu-btn span {
   display: block;
