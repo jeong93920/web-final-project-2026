@@ -301,9 +301,9 @@ section {
 }
 
 .hero-items .item-2 {
-  top: calc(50% - 45px);
-  right: 1.69em; /* CRUMB의 U 위 */
-  width: 0.6em;
+  top: calc(50% + 0.5em - 45px);
+  right: -0.02em; /* 글자를 가리지 않게 B 오른쪽 아래 빈자리에 */
+  width: 0.4em;
 }
 
 .hero-items .item-4 {
@@ -1321,7 +1321,7 @@ body.no-scroll {
   }
 
   .hero-items .item-2 {
-    top: 0.84em;
+    top: 1.4em;
   }
 
   .hero-items .item-4 {
