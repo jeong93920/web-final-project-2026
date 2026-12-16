@@ -24,15 +24,22 @@ const themeBtn = document.querySelector('#themeBtn');
 function toggleDark() {
   document.body.classList.toggle('dark');
 
-  // 지금 모드에 맞게 버튼 글자 바꾸기
+  // 지금 모드에 맞게 버튼 글자를 바꾸고, 다른 페이지에서도 유지되게 저장하기
   if (document.body.classList.contains('dark')) {
     themeBtn.textContent = '라이트모드';
+    localStorage.setItem('theme', 'dark');
   } else {
     themeBtn.textContent = '다크모드';
+    localStorage.setItem('theme', 'light');
   }
 }
 
 themeBtn.addEventListener('click', toggleDark);
+
+// 다크모드로 시작한 페이지면 버튼 글자도 맞추기 (dark 클래스는 theme.js에서 붙임)
+if (document.body.classList.contains('dark')) {
+  themeBtn.textContent = '라이트모드';
+}
 
 // ===== 모달 =====
 const modal = document.querySelector('#modal');
