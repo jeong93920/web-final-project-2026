@@ -122,41 +122,33 @@ floatItems.forEach(function (item) {
   });
 });
 
-// 3) .reveal 요소들이 화면에 들어오면 아래에서 올라오며 나타남
-const reveals = document.querySelectorAll('.reveal');
+// 3) 오븐 타임 : 스크롤을 내리면 시간이 하나씩 왼쪽에서 나타남
+const dailyItems = document.querySelectorAll('.daily-item');
 
-reveals.forEach(function (el) {
-  gsap.from(el, {
-    y: 30,
+dailyItems.forEach(function (item) {
+  gsap.from(item, {
+    x: -40,
     opacity: 0,
-    duration: 1,
-    ease: 'power3.out',
+    duration: 0.8,
     scrollTrigger: {
-      trigger: el,
-      start: 'top 88%'
-    }
-  });
-});
-
-// 4) 숫자가 0부터 올라가는 카운트
-const counts = document.querySelectorAll('.count');
-
-counts.forEach(function (el) {
-  const number = { value: 0 };
-
-  gsap.to(number, {
-    value: el.dataset.count,
-    duration: 2,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: el,
+      trigger: item,
       start: 'top 85%'
-    },
-    onUpdate: function () {
-      el.textContent = Math.round(number.value);
     }
   });
 });
+
+// 4) 폴라로이드 사진이 한 장씩 나타남 (메인에만 있음)
+if (document.querySelector('.polaroid-list')) {
+  gsap.from('.polaroid', {
+    opacity: 0,
+    duration: 0.5,
+    stagger: 0.2,
+    scrollTrigger: {
+      trigger: '.polaroid-list',
+      start: 'top 75%'
+    }
+  });
+}
 
 // 5) 푸터의 큰 로고가 아래에서 올라옴
 gsap.from('.footer-logo span', {

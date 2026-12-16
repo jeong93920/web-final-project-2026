@@ -109,7 +109,7 @@ section {
   justify-content: center;
   padding: 16px 30px;
   border: 1.5px solid var(--text-color);
-  border-radius: 50px;
+  border-radius: 8px;
   font-weight: 600;
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
@@ -194,7 +194,7 @@ section {
 .theme-btn {
   padding: 8px 16px;
   border: 1px solid var(--text-color);
-  border-radius: 20px;
+  border-radius: 6px;
   font-size: 14px;
   transition: background-color 0.3s, color 0.3s;
 }
@@ -377,7 +377,7 @@ section {
 .bento-item {
   position: relative;
   padding: 32px;
-  border-radius: 28px;
+  border-radius: 10px;
   background-color: var(--card-color);
   overflow: hidden;
   transition: background-color 0.4s;
@@ -455,9 +455,10 @@ section {
 }
 
 .bento-cut p {
-  font-family: 'Instrument Serif', serif;
-  font-size: 72px;
-  line-height: 1;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -2px;
   text-align: right;
 }
 
@@ -488,7 +489,7 @@ section {
   width: 320px;
   height: 430px;
   padding: 28px;
-  border-radius: 28px;
+  border-radius: 10px;
   background-color: var(--card-color);
   cursor: grab;
   transition: background-color 0.4s;
@@ -513,7 +514,7 @@ section {
   top: 22px;
   left: 22px;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 6px;
   background-color: var(--text-color);
   color: var(--bg-color);
   font-family: 'Bricolage Grotesque', sans-serif;
@@ -527,9 +528,7 @@ section {
 }
 
 .menu-info p {
-  font-family: 'Instrument Serif', serif;
-  font-size: 18px;
-  font-style: italic;
+  font-size: 15px;
   color: var(--muted-color);
 }
 
@@ -541,8 +540,8 @@ section {
   font-weight: 700;
 }
 
-.menu-info .price::before {
-  content: '₩ ';
+.menu-info .price::after {
+  content: '원';
 }
 
 .menu-swiper > .swiper-scrollbar.swiper-scrollbar-horizontal {
@@ -737,7 +736,7 @@ section {
   gap: 50px;
   width: calc(100% - 40px);
   padding: 60px;
-  border-radius: 40px;
+  border-radius: 12px;
   background-color: var(--dark-box-color);
   color: var(--dark-box-text);
   transition: background-color 0.4s;
@@ -774,7 +773,7 @@ section {
   width: 100%;
   height: 100%;
   min-height: 420px;
-  border-radius: 28px;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -891,7 +890,7 @@ section {
 .contact-tel {
   margin-top: 20px;
   padding: 28px;
-  border-radius: 24px;
+  border-radius: 10px;
   background-color: var(--point-color);
   color: #141414;
 }
@@ -903,7 +902,7 @@ section {
 
 .contact-form {
   padding: 48px;
-  border-radius: 32px;
+  border-radius: 12px;
   background-color: var(--card-color);
   transition: background-color 0.4s;
 }
@@ -993,7 +992,7 @@ body.no-scroll {
   width: 100%;
   max-width: 480px;
   padding: 40px 30px 30px;
-  border-radius: 28px;
+  border-radius: 10px;
   background-color: var(--card-color);
   text-align: center;
   animation: modalUp 0.4s ease-out;
@@ -1158,7 +1157,7 @@ body.no-scroll {
   }
 
   .bento-cut p {
-    font-size: 52px;
+    font-size: 40px;
   }
 
   .visit-inner {
@@ -1380,7 +1379,8 @@ body.no-scroll {
   }
 
   .bento-cut p {
-    font-size: min(7.4vw, 44px);
+    font-size: min(5vw, 32px);
+    letter-spacing: -1px;
     text-align: center;
   }
 
@@ -1420,7 +1420,7 @@ body.no-scroll {
 
   .visit-inner {
     padding: 36px 24px;
-    border-radius: 28px;
+    border-radius: 10px;
   }
 
   .visit-img {
@@ -1470,7 +1470,7 @@ body.no-scroll {
 
   .contact-form {
     padding: 28px 22px;
-    border-radius: 24px;
+    border-radius: 10px;
   }
 
   .top-btn {
