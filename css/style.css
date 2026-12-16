@@ -36,33 +36,33 @@ button {
 
 /* ===== 색상 변수 ===== */
 :root {
-  --bg-color: #f4f1ea;
-  --sub-bg-color: #ebe6dc;
+  --bg-color: #eef4f7;
+  --sub-bg-color: #dde8ee;
   --card-color: #ffffff;
-  --text-color: #141414;
-  --muted-color: #6b6760;
-  --point-color: #f2c94c;
-  --on-point-color: #141414;
-  --line-color: #d9d3c7;
-  --error-color: #e5484d;
+  --text-color: #2b1d17;
+  --muted-color: #6d625c;
+  --point-color: #8fc4e8;
+  --on-point-color: #2b1d17;
+  --line-color: #cbd8df;
+  --error-color: #d93a3f;
 
   /* 오븐 타임, 매장 안내 박스 색 (두 모드 모두 어두운 배경) */
-  --dark-box-color: #141414;
-  --dark-box-text: #f4f1ea;
+  --dark-box-color: #2b1d17;
+  --dark-box-text: #f3efec;
 }
 
 /* 다크모드일 때 바뀌는 색상 */
 body.dark {
-  --bg-color: #121212;
-  --sub-bg-color: #1b1b1b;
-  --card-color: #1f1f1f;
-  --text-color: #f4f1ea;
-  --muted-color: #a39e95;
-  --point-color: #f2c94c;
-  --on-point-color: #141414;
-  --line-color: #333333;
-  --error-color: #ff6b6b;
-  --dark-box-color: #000000;
+  --bg-color: #1c1411;
+  --sub-bg-color: #261c18;
+  --card-color: #2e231e;
+  --text-color: #f3efec;
+  --muted-color: #b0a49d;
+  --point-color: #8fc4e8;
+  --on-point-color: #2b1d17;
+  --line-color: #463830;
+  --error-color: #ff7b7b;
+  --dark-box-color: #110b09;
 }
 
 /* ===== 공통 ===== */
@@ -328,7 +328,7 @@ section {
   margin-left: -5%;
   padding: 14px 0;
   background-color: var(--point-color);
-  color: #141414;
+  color: var(--on-point-color);
   transform: rotate(-2deg);
 }
 
@@ -445,7 +445,7 @@ section {
   justify-content: space-between;
   padding: 0 60px;
   background-color: var(--point-color);
-  color: #141414;
+  color: var(--on-point-color);
   overflow: visible;
 }
 
@@ -610,7 +610,7 @@ section {
   margin-top: -8px;
   border-radius: 50%;
   background-color: var(--point-color);
-  box-shadow: 0 0 0 6px rgba(242, 201, 76, 0.25);
+  box-shadow: 0 0 0 6px rgba(143, 196, 232, 0.25);
 }
 
 .daily-text {
@@ -681,7 +681,7 @@ section {
   margin: 0 -8px;
   padding: 14px 14px 20px;
   background-color: #ffffff;
-  color: #141414;
+  color: var(--on-point-color);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
   transform: rotate(-4deg);
   transition: transform 0.4s;
@@ -714,7 +714,7 @@ section {
 }
 
 .polaroid-like {
-  color: #6b6760;
+  color: #6d625c;
   font-size: 14px;
 }
 
@@ -892,7 +892,7 @@ section {
   padding: 28px;
   border-radius: 10px;
   background-color: var(--point-color);
-  color: #141414;
+  color: var(--on-point-color);
 }
 
 .contact-tel strong {
