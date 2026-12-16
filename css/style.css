@@ -1269,7 +1269,7 @@ body.no-scroll {
   /* 휴대폰에서는 글자 - 빵 - 버튼 순서로 보이게 (아래 여백은 버튼 자리) */
   .hero {
     display: block;
-    padding: 36px 0 80px;
+    padding: 36px 0 96px;
   }
 
   /* 버튼이 .hero를 기준으로 맨 아래에 붙도록 */
@@ -1299,7 +1299,6 @@ body.no-scroll {
 
   .hero-btns {
     display: flex;
-    justify-content: center;
     position: absolute;
     left: 20px;
     right: 20px;
@@ -1307,9 +1306,8 @@ body.no-scroll {
   }
 
   .hero-btns .btn {
+    flex: 1;
     margin: 0;
-    padding: 10px 26px;
-    font-size: 15px;
   }
 
   .hero-btns .btn-line {
