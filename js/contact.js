@@ -39,7 +39,7 @@ function checkForm() {
     showError(userEmail, '이메일을 입력해 주세요.');
     isValid = false;
   } else if (!emailPattern.test(userEmail.value.trim())) {
-    showError(userEmail, '이메일 형식이 올바르지 않아요. (예: mille@bakery.com)');
+    showError(userEmail, '이메일 형식이 올바르지 않아요. (예: hello@oddcrumb.com)');
     isValid = false;
   } else {
     clearError(userEmail);
