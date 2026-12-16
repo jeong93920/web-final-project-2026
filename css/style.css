@@ -301,9 +301,9 @@ section {
 }
 
 .hero-items .item-2 {
-  top: calc(50% + 0.5em - 45px);
-  right: -0.02em; /* 글자를 가리지 않게 B 오른쪽 아래 빈자리에 */
-  width: 0.4em;
+  top: calc(50% - 0.22em - 45px);
+  right: 2.04em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
+  width: 0.42em;
 }
 
 .hero-items .item-4 {
@@ -1321,7 +1321,7 @@ body.no-scroll {
   }
 
   .hero-items .item-2 {
-    top: 1.4em;
+    top: 0.62em;
   }
 
   .hero-items .item-4 {
