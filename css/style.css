@@ -209,12 +209,10 @@ section {
 }
 
 /* ===== hero ===== */
+/* 첫 화면 아래에 글자 띠가 같이 보이도록 높이는 내용만큼만 */
 .hero {
   position: relative;
-  display: flex;
-  align-items: center;
-  min-height: calc(100vh - 72px);
-  padding: 40px 0;
+  padding: 60px 0 40px;
   overflow: hidden;
 }
 
@@ -293,9 +291,9 @@ section {
 }
 
 .hero-items .item-1 {
-  top: 5%;
+  top: 2%;
   right: 0;
-  width: min(31%, 40vh);
+  width: min(29%, 38vh);
 }
 
 .hero-items .item-2 {
@@ -1121,7 +1119,6 @@ body.no-scroll {
 
   /* 세로로 긴 태블릿에서 위아래가 비지 않게 높이를 내용에 맞춤 */
   .hero {
-    min-height: auto;
     padding: 80px 0 60px;
   }
 
@@ -1265,11 +1262,14 @@ body.no-scroll {
     display: none;
   }
 
-  /* 휴대폰에서는 화면 높이를 꽉 채우지 않고, 빵들을 글자 아래 한 덩어리로 모음 */
+  /* 휴대폰에서는 글자 - 빵 - 버튼 순서로 보이게 (아래 여백은 버튼 자리) */
   .hero {
-    display: block;
-    min-height: auto;
-    padding: 36px 0 10px;
+    padding: 36px 0 96px;
+  }
+
+  /* 버튼이 .hero를 기준으로 맨 아래에 붙도록 */
+  .hero-inner {
+    position: static;
   }
 
   .hero-title {
@@ -1289,12 +1289,24 @@ body.no-scroll {
   }
 
   .hero-desc {
-    margin-bottom: 24px;
     font-size: 16px;
   }
 
+  .hero-btns {
+    display: flex;
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 10px;
+  }
+
   .hero-btns .btn {
-    margin: 0 8px 0 0;
+    flex: 1;
+    margin: 0;
+  }
+
+  .hero-btns .btn-line {
+    margin-left: 10px;
   }
 
   .hero-items {
@@ -1302,7 +1314,7 @@ body.no-scroll {
     max-width: 600px;
     height: auto;
     aspect-ratio: 10 / 7; /* 화면이 넓어져도 같은 비율로 커지게 */
-    margin: 16px auto 0;
+    margin: 26px auto 0;
   }
 
   /* 그림자가 섹션 아래에서 잘리지 않게 작게 */
