@@ -122,7 +122,21 @@ floatItems.forEach(function (item) {
   });
 });
 
-// 3) 오븐 타임 : 스크롤을 내리면 시간이 하나씩 왼쪽에서 나타남
+// 3) 브랜드 소개 : 부스러기가 크루아상 아래로 떨어짐 (메인에만 있음)
+if (document.querySelector('.bread-crumb')) {
+  gsap.from('.bread-crumb', {
+    y: -150,
+    opacity: 0,
+    duration: 1,
+    ease: 'bounce.out',
+    scrollTrigger: {
+      trigger: '.bread-crumb',
+      start: 'top 85%'
+    }
+  });
+}
+
+// 4) 오븐 타임 : 스크롤을 내리면 시간이 하나씩 왼쪽에서 나타남
 const dailyItems = document.querySelectorAll('.daily-item');
 
 dailyItems.forEach(function (item) {
@@ -137,7 +151,7 @@ dailyItems.forEach(function (item) {
   });
 });
 
-// 4) 폴라로이드 사진이 한 장씩 나타남 (메인에만 있음)
+// 5) 폴라로이드 사진이 한 장씩 나타남 (메인에만 있음)
 if (document.querySelector('.polaroid-list')) {
   gsap.from('.polaroid', {
     opacity: 0,
@@ -150,7 +164,7 @@ if (document.querySelector('.polaroid-list')) {
   });
 }
 
-// 5) 푸터의 큰 로고가 아래에서 올라옴
+// 6) 푸터의 큰 로고가 아래에서 올라옴
 gsap.from('.footer-logo span', {
   yPercent: 100,
   duration: 1.2,
