@@ -642,8 +642,8 @@ body.dark .section-title em {
   background-color: var(--text-color);
 }
 
-/* ===== daily (가로 타임라인) ===== */
-/* 메뉴 섹션(밝은 파스텔 카드)과 다르게 어두운 배경 + 큰 외곽선 숫자로 구성 */
+/* ===== daily (세로 타임라인) ===== */
+/* 메뉴 섹션(흰색 카드)과 다르게 어두운 배경 + 큰 외곽선 숫자로 구성 */
 .daily {
   overflow: hidden;
   background-color: var(--text-color);
@@ -668,52 +668,49 @@ body.dark .daily-tag {
   opacity: 0.6;
 }
 
-.daily-wrap {
+.daily-list {
   position: relative;
-  width: max-content;
-  padding-left: max(20px, calc((100vw - 1160px) / 2));
-  padding-right: max(20px, calc((100vw - 1160px) / 2));
 }
 
-/* 가로로 길게 지나가는 선 */
-.daily-line {
+/* 위에서 아래로 이어지는 선 */
+.daily-list::before {
+  content: '';
   position: absolute;
-  top: 180px;
-  left: 0;
-  width: 100%;
-  height: 2px;
+  top: 0;
+  left: 27px;
+  width: 2px;
+  height: 100%;
   background-color: rgba(128, 128, 128, 0.4);
 }
 
-.daily-progress {
-  display: block;
-  height: 100%;
-  background-color: var(--point-color);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.daily-track {
-  display: flex;
-}
-
+/* 시간 - 설명 - 빵 사진을 한 줄로 */
 .daily-item {
   position: relative;
-  width: 440px;
-  padding-right: 60px;
+  display: flex;
+  align-items: center;
+  padding: 30px 0 30px 70px;
 }
 
 /* 선 위의 동그란 점 */
 .daily-item::before {
   content: '';
   position: absolute;
-  top: 173px;
+  top: 50%;
   left: 0;
   width: 16px;
   height: 16px;
+  margin-top: -8px;
   border-radius: 50%;
   background-color: var(--point-color);
   box-shadow: 0 0 0 6px rgba(242, 201, 76, 0.25);
+}
+
+.daily-hour {
+  width: 460px;
+}
+
+.daily-text {
+  flex: 1;
 }
 
 .daily-tag {
@@ -745,29 +742,23 @@ body.dark .daily-tag {
 }
 
 .daily-item img {
-  position: absolute;
-  top: -10px;
-  right: 30px;
-  width: 110px;
-  height: 110px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
-  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.4));
   transform: rotate(-12deg);
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.4s;
 }
 
 .daily-item:hover img {
-  transform: rotate(8deg) scale(1.15);
+  transform: rotate(8deg) scale(1.1);
 }
 
 .daily-item h3 {
-  margin-top: 60px;
   margin-bottom: 6px;
   font-size: 24px;
 }
 
 .daily-item p {
-  max-width: 300px;
   opacity: 0.7;
 }
 
@@ -1217,6 +1208,7 @@ body.no-scroll {
   visibility: hidden;
   transform: translateY(20px);
   transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  border: 1.5px solid var(--bg-color); /* 같은 색 배경 위에서도 버튼이 보이게 */
 }
 
 .top-btn.show {
@@ -1315,55 +1307,6 @@ body.no-scroll {
   }
 
   /* 태블릿부터는 세로 타임라인으로 */
-  .daily-wrap {
-    width: auto;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  .daily-line {
-    top: 0;
-    left: 27px;
-    width: 2px;
-    height: 100%;
-  }
-
-  .daily-progress {
-    display: none;
-  }
-
-  .daily-track {
-    flex-direction: column;
-    gap: 50px;
-  }
-
-  .daily-item {
-    width: auto;
-    padding: 0 0 0 50px;
-  }
-
-  .daily-item::before {
-    top: 6px;
-  }
-
-  .daily-time {
-    font-size: 80px;
-    letter-spacing: -3px;
-  }
-
-  .daily-item img {
-    top: 0;
-    right: auto;
-    left: 300px;
-    width: 90px;
-    height: 90px;
-  }
-
-  .daily-item h3 {
-    margin-top: 16px;
-  }
-
   .visit-inner {
     grid-template-columns: 1fr;
     padding: 50px 40px;
@@ -1394,6 +1337,20 @@ body.no-scroll {
   .contact-inner {
     grid-template-columns: 1fr;
     gap: 40px;
+  }
+
+  .daily-hour {
+    width: 280px;
+  }
+
+  .daily-time {
+    font-size: 80px;
+    letter-spacing: -3px;
+  }
+
+  .daily-item img {
+    width: 90px;
+    height: 90px;
   }
 }
 
@@ -1574,18 +1531,6 @@ body.no-scroll {
     height: 180px;
   }
 
-  .daily-time {
-    font-size: 60px;
-    -webkit-text-stroke: 1.5px var(--bg-color);
-  }
-
-  .daily-item img {
-    left: auto;
-    right: 0;
-    width: 70px;
-    height: 70px;
-  }
-
   .insta-grid {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
@@ -1659,6 +1604,35 @@ body.no-scroll {
     width: 46px;
     height: 46px;
     font-size: 12px;
+  }
+
+  /* 시간 아래에 설명이 오고, 빵 사진은 오른쪽 위로 */
+  .daily-item {
+    display: block;
+    padding: 24px 0 24px 50px;
+  }
+
+  .daily-item::before {
+    top: 34px;
+    margin-top: 0;
+  }
+
+  .daily-hour {
+    width: auto;
+    margin-bottom: 14px;
+  }
+
+  .daily-time {
+    font-size: 60px;
+    -webkit-text-stroke: 1.5px var(--bg-color);
+  }
+
+  .daily-item img {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 70px;
+    height: 70px;
   }
 }
 

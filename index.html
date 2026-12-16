@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <header class="header">
@@ -201,7 +201,7 @@
       </div>
     </section>
 
-    <!-- 4. 오븐 타임 (가로 타임라인) -->
+    <!-- 4. 오븐 타임 (세로 타임라인) -->
     <section class="daily" id="daily">
       <div class="inner">
         <div class="section-head reveal">
@@ -211,47 +211,63 @@
         </div>
       </div>
 
-      <div class="daily-wrap">
-        <!-- 타임라인 선 : 스크롤한 만큼 노란색으로 채워짐 -->
-        <div class="daily-line"><span class="daily-progress"></span></div>
-        <ol class="daily-track">
-          <li class="daily-item">
+      <ol class="inner daily-list">
+        <li class="daily-item reveal">
+          <div class="daily-hour">
             <span class="daily-tag">DAWN</span>
             <span class="daily-time">05:00</span>
-            <img src="images/sourdough.png" alt="사워도우 빵">
+          </div>
+          <div class="daily-text">
             <h3>반죽 깨우기</h3>
             <p>48시간 숙성한 반죽을 꺼내 하나씩 모양을 잡아요.</p>
-          </li>
-          <li class="daily-item">
+          </div>
+          <img src="images/sourdough.png" alt="사워도우 빵">
+        </li>
+        <li class="daily-item reveal">
+          <div class="daily-hour">
             <span class="daily-tag">MORNING</span>
             <span class="daily-time">07:00</span>
-            <img src="images/croissant.png" alt="버터 크루아상">
+          </div>
+          <div class="daily-text">
             <h3>첫 번째 오븐</h3>
             <p>크루아상과 베이글이 가장 먼저 구워져 나와요.</p>
-          </li>
-          <li class="daily-item">
+          </div>
+          <img src="images/croissant.png" alt="버터 크루아상">
+        </li>
+        <li class="daily-item reveal">
+          <div class="daily-hour">
             <span class="daily-tag">OPEN</span>
             <span class="daily-time">10:00</span>
-            <img src="images/latte.png" alt="아이스 라떼">
+          </div>
+          <div class="daily-text">
             <h3>문 여는 시간</h3>
             <p>갓 구운 빵 냄새와 커피 향으로 하루를 열어요.</p>
-          </li>
-          <li class="daily-item">
+          </div>
+          <img src="images/latte.png" alt="아이스 라떼">
+        </li>
+        <li class="daily-item reveal">
+          <div class="daily-hour">
             <span class="daily-tag">AFTERNOON</span>
             <span class="daily-time">14:00</span>
-            <img src="images/eggtart.png" alt="에그타르트">
+          </div>
+          <div class="daily-text">
             <h3>두 번째 오븐</h3>
             <p>에그타르트, 도넛, 프레첼이 따끈하게 나와요.</p>
-          </li>
-          <li class="daily-item">
+          </div>
+          <img src="images/eggtart.png" alt="에그타르트">
+        </li>
+        <li class="daily-item reveal">
+          <div class="daily-hour">
             <span class="daily-tag">NIGHT</span>
             <span class="daily-time">21:00</span>
-            <img src="images/cookie.png" alt="초코칩 쿠키">
+          </div>
+          <div class="daily-text">
             <h3>내일 준비</h3>
             <p>남은 쿠키를 나누고, 내일 구울 반죽을 재워둬요.</p>
-          </li>
-        </ol>
-      </div>
+          </div>
+          <img src="images/cookie.png" alt="초코칩 쿠키">
+        </li>
+      </ol>
     </section>
 
     <!-- 5. 인스타그램 피드 -->
@@ -367,6 +383,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/script.js?v=8"></script>
+  <script src="js/script.js?v=9"></script>
 </body>
 </html>
