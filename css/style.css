@@ -46,9 +46,9 @@ button {
   --line-color: #d9d3c7;
   --error-color: #e5484d;
 
-  /* 오븐 타임 섹션 색 (두 모드 모두 어두운 배경) */
-  --daily-bg-color: #141414;
-  --daily-text-color: #f4f1ea;
+  /* 오븐 타임, 매장 안내 박스 색 (두 모드 모두 어두운 배경) */
+  --dark-box-color: #141414;
+  --dark-box-text: #f4f1ea;
 }
 
 /* 다크모드일 때 바뀌는 색상 */
@@ -62,7 +62,7 @@ body.dark {
   --on-point-color: #141414;
   --line-color: #333333;
   --error-color: #ff6b6b;
-  --daily-bg-color: #000000;
+  --dark-box-color: #000000;
 }
 
 /* ===== 공통 ===== */
@@ -651,8 +651,8 @@ body.dark .section-title em {
 /* 메뉴 섹션(흰색 카드)과 다르게 어두운 배경 + 큰 외곽선 숫자로 구성 */
 .daily {
   overflow: hidden;
-  background-color: var(--daily-bg-color);
-  color: var(--daily-text-color);
+  background-color: var(--dark-box-color);
+  color: var(--dark-box-text);
   transition: background-color 0.4s;
 }
 
@@ -731,13 +731,13 @@ body.dark .daily .section-title em {
   line-height: 1;
   letter-spacing: -5px;
   color: transparent;
-  -webkit-text-stroke: 2px var(--daily-text-color);
+  -webkit-text-stroke: 2px var(--dark-box-text);
   transition: color 0.4s;
 }
 
 /* 마우스를 올리면 숫자 속이 채워짐 */
 .daily-item:hover .daily-time {
-  color: var(--daily-text-color);
+  color: var(--dark-box-text);
 }
 
 .daily-item img {
@@ -843,9 +843,16 @@ body.dark .insta-head .section-title em {
   width: calc(100% - 40px);
   padding: 60px;
   border-radius: 40px;
-  background-color: var(--text-color);
-  color: var(--bg-color);
-  transition: background-color 0.4s, color 0.4s;
+  background-color: var(--dark-box-color);
+  color: var(--dark-box-text);
+  transition: background-color 0.4s;
+}
+
+/* 어두운 박스 안이라서 버튼에 마우스를 올리면 밝은 색으로 */
+.visit-inner .btn-main:hover {
+  border-color: var(--dark-box-text);
+  background-color: var(--dark-box-text);
+  color: var(--dark-box-color);
 }
 
 .visit-title {
@@ -889,7 +896,7 @@ body.dark .insta-head .section-title em {
 
 /* ===== footer ===== */
 .footer {
-  padding: 80px 0 40px;
+  padding: 80px 0 100px; /* TOP 버튼이 글자를 가리지 않게 아래 여백을 넉넉히 */
   overflow: hidden;
 }
 
@@ -1630,7 +1637,7 @@ body.no-scroll {
 
   .daily-time {
     font-size: 60px;
-    -webkit-text-stroke: 1.5px var(--daily-text-color);
+    -webkit-text-stroke: 1.5px var(--dark-box-text);
   }
 
   .daily-item img {
