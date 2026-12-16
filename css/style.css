@@ -209,10 +209,13 @@ section {
 }
 
 /* ===== hero ===== */
-/* 첫 화면 아래에 글자 띠가 같이 보이도록 높이는 내용만큼만 */
+/* 첫 화면을 꽉 채우고, 아래보다 위 여백을 조금 더 넓게 */
 .hero {
   position: relative;
-  padding: 60px 0 40px;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 72px);
+  padding: 100px 0 40px;
   overflow: hidden;
 }
 
@@ -224,7 +227,7 @@ section {
 
 .hero-title {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: min(23vw, 37vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
+  font-size: min(23vw, 35vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
   font-weight: 800;
   line-height: 0.82;
   letter-spacing: -0.045em;
@@ -276,6 +279,7 @@ section {
   max-width: 1160px;
   height: 100%;
   margin: 0 auto;
+  font-size: min(23vw, 35vh, 330px); /* 제목과 같은 크기로 해서 빵도 em으로 글자에 맞춤 */
 }
 
 .hero-items .float-item {
@@ -291,21 +295,21 @@ section {
 }
 
 .hero-items .item-1 {
-  top: 2%;
+  top: calc(50% - 1em - 20px);
   right: 0;
-  width: min(29%, 38vh);
+  width: 1.05em;
 }
 
 .hero-items .item-2 {
-  top: 45%;
-  right: 48%;
-  width: min(17%, 22vh);
+  top: calc(50% - 20px);
+  right: 1.69em; /* CRUMB의 U 위 */
+  width: 0.6em;
 }
 
 .hero-items .item-4 {
-  top: 8%;
-  left: 55%;
-  width: min(11%, 14vh);
+  top: calc(50% - 0.8em - 20px);
+  left: calc(50% + 0.2em);
+  width: 0.39em;
 }
 
 .item-2 img {
@@ -1119,7 +1123,7 @@ body.no-scroll {
 
   /* 세로로 긴 태블릿에서 위아래가 비지 않게 높이를 내용에 맞춤 */
   .hero {
-    padding: 80px 0 60px;
+    min-height: auto;
   }
 
   .bento {
@@ -1264,6 +1268,7 @@ body.no-scroll {
 
   /* 휴대폰에서는 글자 - 빵 - 버튼 순서로 보이게 (아래 여백은 버튼 자리) */
   .hero {
+    display: block;
     padding: 36px 0 96px;
   }
 
