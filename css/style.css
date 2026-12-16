@@ -214,7 +214,7 @@ section {
   display: flex;
   align-items: center;
   min-height: calc(100vh - 72px);
-  padding: 60px 0;
+  padding: 40px 0;
   overflow: hidden;
 }
 
@@ -226,10 +226,10 @@ section {
 
 .hero-title {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 260px;
+  font-size: min(23vw, 37vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
   font-weight: 800;
   line-height: 0.82;
-  letter-spacing: -12px;
+  letter-spacing: -0.045em;
 }
 
 /* 글자가 아래에서 올라오는 효과를 위해 줄마다 overflow를 숨김 */
@@ -242,8 +242,10 @@ section {
   display: inline-block;
 }
 
+/* ODD는 왼쪽, CRUMB은 오른쪽 끝에 맞춤 */
 .hero-title .line-2 {
-  padding-left: 260px;
+  padding-right: 0.05em; /* 자간이 좁아서 마지막 글자가 잘리지 않게 */
+  text-align: right;
 }
 
 .hero-title em {
@@ -266,7 +268,18 @@ section {
   margin-left: 8px;
 }
 
-/* 누끼 빵들 위치 */
+/* 누끼 빵들 위치 : 글자와 같은 너비(1160px) 안에서 자리를 잡음 */
+.hero-items {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: calc(100% - 40px);
+  max-width: 1160px;
+  height: 100%;
+  margin: 0 auto;
+}
+
 .hero-items .float-item {
   position: absolute;
   z-index: 3;
@@ -280,21 +293,21 @@ section {
 }
 
 .hero-items .item-1 {
-  top: 6%;
-  right: 4%;
-  width: 360px;
+  top: 5%;
+  right: 0;
+  width: min(31%, 40vh);
 }
 
 .hero-items .item-2 {
-  top: 42%;
-  left: 44%;
-  width: 190px;
+  top: 45%;
+  right: 48%;
+  width: min(17%, 22vh);
 }
 
 .hero-items .item-4 {
-  top: 4%;
-  left: 52%;
-  width: 120px;
+  top: 8%;
+  left: 55%;
+  width: min(11%, 14vh);
 }
 
 .item-2 img {
@@ -1108,25 +1121,10 @@ body.no-scroll {
     margin: 0 10px;
   }
 
-  .hero-title {
-    font-size: 180px;
-    letter-spacing: -8px;
-  }
-
-  .hero-title .line-2 {
-    padding-left: 120px;
-  }
-
-  .hero-items .item-1 {
-    width: 260px;
-  }
-
-  .hero-items .item-2 {
-    width: 140px;
-  }
-
-  .hero-items .item-4 {
-    width: 90px;
+  /* 세로로 긴 태블릿에서 위아래가 비지 않게 높이를 내용에 맞춤 */
+  .hero {
+    min-height: auto;
+    padding: 80px 0 60px;
   }
 
   .bento {
@@ -1283,6 +1281,7 @@ body.no-scroll {
 
   .hero-title .line-2 {
     padding-left: 5vw;
+    text-align: left;
   }
 
   .hero-bottom {
@@ -1303,6 +1302,7 @@ body.no-scroll {
   .hero-items {
     position: relative;
     max-width: 600px;
+    height: auto;
     aspect-ratio: 10 / 7; /* 화면이 넓어져도 같은 비율로 커지게 */
     margin: 16px auto 0;
   }
@@ -1315,7 +1315,7 @@ body.no-scroll {
 
   .hero-items .item-2 {
     top: 50%;
-    left: 20%;
+    right: 49%;
     width: 31%;
   }
 
