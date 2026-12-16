@@ -72,11 +72,11 @@ html {
 }
 
 body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
   font-family: 'Pretendard', sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  color: var(--text-color);
-  background-color: var(--bg-color);
   word-break: keep-all;
   transition: background-color 0.4s, color 0.4s;
 }
@@ -247,11 +247,10 @@ section {
   width: 100%;
 }
 
-/* 제목과 빵의 글자 크기를 같게 해서, 빵 위치와 크기를 em으로 글자에 맞춤
-   화면 너비와 높이에 맞춰 커지고 330px까지만 */
+/* 제목과 빵의 글자 크기를 같게 해서, 빵 위치와 크기를 em으로 글자에 맞춤 */
 .hero-title,
 .hero-items {
-  font-size: min(23vw, 35vh, 330px);
+  font-size: min(23vw, 35vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
 }
 
 .hero-title {
@@ -604,9 +603,9 @@ section {
 /* ===== daily (세로 타임라인) ===== */
 /* 메뉴 섹션(흰색 카드)과 다르게 어두운 배경 + 큰 외곽선 숫자로 구성 */
 .daily {
-  overflow: hidden;
   background-color: var(--dark-box-color);
   color: var(--dark-box-text);
+  overflow: hidden;
   transition: background-color 0.4s;
 }
 
@@ -720,6 +719,7 @@ section {
 }
 
 .polaroid {
+  position: relative;
   width: 300px;
   margin: 0 -8px;
   padding: 14px 14px 20px;
@@ -732,12 +732,12 @@ section {
 
 /* 짝수 번째 사진은 반대로 기울이고 조금 아래로 */
 .polaroid:nth-child(even) {
-  transform: translateY(36px) rotate(3deg);
+  top: 36px;
+  transform: rotate(3deg);
 }
 
 /* 마우스를 올리면 똑바로 서면서 맨 앞으로 */
 .polaroid:hover {
-  position: relative;
   z-index: 1;
   transform: rotate(0deg) scale(1.05);
 }
@@ -755,8 +755,8 @@ section {
 }
 
 .polaroid-like {
-  color: #6b6760;
   font-size: 14px;
+  color: #6b6760;
 }
 
 .insta-tag {
@@ -881,8 +881,8 @@ section {
 }
 
 .sub-items .item-2 {
-  bottom: 30px;
   right: 34%;
+  bottom: 30px;
   width: 170px;
 }
 
@@ -1465,12 +1465,7 @@ body.no-scroll {
   }
 
   .polaroid:nth-child(even) {
-    transform: translateY(20px) rotate(3deg);
-  }
-
-  /* 바로 위 코드가 hover 모션을 덮어써서 한 번 더 작성 */
-  .polaroid:hover {
-    transform: rotate(0deg) scale(1.05);
+    top: 20px;
   }
 
   .polaroid-text {
