@@ -208,6 +208,28 @@ section {
   display: none;
 }
 
+/* 햄버거 버튼의 세 줄. active가 붙으면 X 모양이 됨 */
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px 0;
+  background-color: var(--text-color);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-btn.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* ===== hero ===== */
 /* 첫 화면을 꽉 채우고, 아래보다 위 여백을 조금 더 넓게 */
 .hero {
@@ -225,21 +247,29 @@ section {
   width: 100%;
 }
 
+/* 제목과 빵의 글자 크기를 같게 해서, 빵 위치와 크기를 em으로 글자에 맞춤
+   화면 너비와 높이에 맞춰 커지고 330px까지만 */
+.hero-title,
+.hero-items {
+  font-size: min(23vw, 35vh, 330px);
+}
+
 .hero-title {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: min(23vw, 35vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
   font-weight: 800;
   line-height: 0.82;
   letter-spacing: -0.045em;
 }
 
-/* 글자가 아래에서 올라오는 효과를 위해 줄마다 overflow를 숨김 */
-.hero-title .line {
+/* 글자가 아래에서 올라오는 효과를 위해 줄마다 overflow를 숨김 (문의하기 제목도 같이) */
+.hero-title .line,
+.sub-title .line {
   display: block;
   overflow: hidden;
 }
 
-.hero-title .line span {
+.hero-title .line span,
+.sub-title .line span {
   display: inline-block;
 }
 
@@ -272,14 +302,13 @@ section {
 /* 누끼 빵들 위치 : 글자와 같은 너비(1160px) 안에서 자리를 잡음 */
 .hero-items {
   position: absolute;
-  top: 0;
+  top: -45px; /* 글자 아래에 소개 문구가 있어서 빵도 그만큼 위로 */
   left: 0;
   right: 0;
   width: calc(100% - 40px);
   max-width: 1160px;
   height: 100%;
   margin: 0 auto;
-  font-size: min(23vw, 35vh, 330px); /* 제목과 같은 크기로 해서 빵도 em으로 글자에 맞춤 */
 }
 
 .hero-items .float-item {
@@ -295,28 +324,28 @@ section {
 }
 
 .hero-items .item-1 {
-  top: calc(50% - 0.7em - 45px); /* 끝부분이 B에 살짝 겹치게 */
+  top: calc(50% - 0.7em); /* 끝부분이 B에 살짝 겹치게 */
   right: 0;
   width: 0.88em;
 }
 
 .hero-items .item-2 {
-  top: calc(50% - 0.34em - 45px);
+  top: calc(50% - 0.34em);
   right: 1.92em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
   width: 0.66em;
 }
 
-.hero-items .item-4 {
-  top: calc(50% - 0.8em - 45px);
+.hero-items .item-3 {
+  top: calc(50% - 0.8em);
   left: calc(50% + 0.27em);
   width: 0.39em;
 }
 
-.item-2 img {
+.hero-items .item-2 img {
   animation-delay: -1.5s;
 }
 
-.item-4 img {
+.hero-items .item-3 img {
   animation-delay: -4.5s;
 }
 
@@ -492,9 +521,7 @@ section {
 }
 
 .menu-swiper {
-  padding: 10px 0 0;
-  padding-left: max(20px, calc((100% - 1160px) / 2));
-  padding-right: max(20px, calc((100% - 1160px) / 2));
+  padding: 10px max(20px, calc((100% - 1160px) / 2)) 0;
 }
 
 .menu-card {
@@ -674,15 +701,15 @@ section {
 }
 
 /* ===== instagram ===== */
-.insta-head {
-  margin-bottom: 50px;
-  text-align: center;
-}
-
 .insta {
   background-color: var(--sub-bg-color);
   overflow: hidden;
   transition: background-color 0.4s;
+}
+
+.insta-head {
+  margin-bottom: 50px;
+  text-align: center;
 }
 
 /* 폴라로이드 사진을 옆으로 나란히 놓고 조금씩 겹침 */
@@ -834,15 +861,6 @@ section {
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -6px;
-}
-
-.sub-title .line {
-  display: block;
-  overflow: hidden;
-}
-
-.sub-title .line span {
-  display: inline-block;
 }
 
 .sub-desc {
@@ -1071,6 +1089,7 @@ body.no-scroll {
   z-index: 50;
   width: 54px;
   height: 54px;
+  border: 1.5px solid var(--bg-color); /* 같은 색 배경 위에서도 버튼이 보이게 */
   border-radius: 50%;
   background-color: var(--text-color);
   color: var(--bg-color);
@@ -1081,35 +1100,12 @@ body.no-scroll {
   visibility: hidden;
   transform: translateY(20px);
   transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
-  border: 1.5px solid var(--bg-color); /* 같은 색 배경 위에서도 버튼이 보이게 */
 }
 
 .top-btn.show {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-}
-
-/* ===== 햄버거 버튼 모양 ===== */
-.menu-btn span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  margin: 5px 0;
-  background-color: var(--text-color);
-  transition: transform 0.3s, opacity 0.3s;
-}
-
-.menu-btn.active span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.menu-btn.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-btn.active span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* ===== 태블릿 ===== */
@@ -1163,6 +1159,17 @@ body.no-scroll {
     font-size: 40px;
   }
 
+  .daily-time {
+    width: 280px;
+    font-size: 80px;
+    letter-spacing: -3px;
+  }
+
+  .daily-item img {
+    width: 90px;
+    height: 90px;
+  }
+
   .visit-inner {
     display: block;
     padding: 50px 40px;
@@ -1197,17 +1204,6 @@ body.no-scroll {
 
   .contact-info {
     margin-bottom: 40px;
-  }
-
-  .daily-time {
-    width: 280px;
-    font-size: 80px;
-    letter-spacing: -3px;
-  }
-
-  .daily-item img {
-    width: 90px;
-    height: 90px;
   }
 }
 
@@ -1335,7 +1331,7 @@ body.no-scroll {
     top: 0.5em;
   }
 
-  .hero-items .item-4 {
+  .hero-items .item-3 {
     top: 0;
     left: 1.93em;
     width: 0.42em;
@@ -1430,6 +1426,32 @@ body.no-scroll {
     height: 180px;
   }
 
+  /* 시간 아래에 설명이 오고, 빵 사진은 오른쪽 위로 */
+  .daily-item {
+    display: block;
+    padding: 24px 0 24px 50px;
+  }
+
+  .daily-item::before {
+    top: 34px;
+    margin-top: 0;
+  }
+
+  .daily-time {
+    width: auto;
+    margin-bottom: 14px;
+    font-size: 60px;
+    -webkit-text-stroke: 1.5px var(--dark-box-text);
+  }
+
+  .daily-item img {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 70px;
+    height: 70px;
+  }
+
   /* 휴대폰에서는 두 장씩 두 줄로 */
   .polaroid-list {
     flex-wrap: wrap;
@@ -1516,32 +1538,6 @@ body.no-scroll {
     width: 46px;
     height: 46px;
     font-size: 12px;
-  }
-
-  /* 시간 아래에 설명이 오고, 빵 사진은 오른쪽 위로 */
-  .daily-item {
-    display: block;
-    padding: 24px 0 24px 50px;
-  }
-
-  .daily-item::before {
-    top: 34px;
-    margin-top: 0;
-  }
-
-  .daily-time {
-    width: auto;
-    margin-bottom: 14px;
-    font-size: 60px;
-    -webkit-text-stroke: 1.5px var(--dark-box-text);
-  }
-
-  .daily-item img {
-    position: absolute;
-    top: 24px;
-    right: 0;
-    width: 70px;
-    height: 70px;
   }
 }
 
