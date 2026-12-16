@@ -1305,6 +1305,11 @@ body.no-scroll {
     margin: 16px auto 0;
   }
 
+  /* 그림자가 섹션 아래에서 잘리지 않게 작게 */
+  .float-item img {
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
+  }
+
   .hero-items .item-1 {
     top: 0;
     right: 2%;
