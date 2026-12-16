@@ -295,15 +295,15 @@ section {
 }
 
 .hero-items .item-1 {
-  top: calc(50% - 0.88em - 45px);
+  top: calc(50% - 0.7em - 45px); /* 끝부분이 B에 살짝 겹치게 */
   right: 0;
   width: 0.88em;
 }
 
 .hero-items .item-2 {
-  top: calc(50% - 0.28em - 45px);
-  right: 1.98em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
-  width: 0.54em;
+  top: calc(50% - 0.34em - 45px);
+  right: 1.92em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
+  width: 0.66em;
 }
 
 .hero-items .item-4 {
@@ -1274,7 +1274,7 @@ body.no-scroll {
   /* 휴대폰에서도 PC처럼 빵이 글자와 겹치게. 글자와 빵 모두 화면 너비(vw)에 맞춰 커짐 */
   .hero {
     display: block;
-    padding: 60px 0 20px;
+    padding: 50px 0 20px;
   }
 
   .hero-title,
@@ -1282,18 +1282,22 @@ body.no-scroll {
     font-size: 24.5vw;
   }
 
+  /* 버튼은 설명 오른쪽에 놓고, 자리가 좁으면(작은 휴대폰) 아래 줄로 내려감 */
   .hero-bottom {
-    display: block;
-    margin-top: 32px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
   }
 
   .hero-desc {
-    margin-bottom: 24px;
-    font-size: 16px;
+    margin: 22px 24px 0 0;
+    font-size: 15px;
   }
 
   .hero-btns {
     display: flex;
+    flex: 1 1 250px;
+    margin-top: 22px;
   }
 
   .hero-btns .btn {
@@ -1306,7 +1310,7 @@ body.no-scroll {
   }
 
   .hero-items {
-    top: 60px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
+    top: 50px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
     height: auto;
   }
 
@@ -1316,12 +1320,12 @@ body.no-scroll {
   }
 
   .hero-items .item-1 {
-    top: -0.2em;
+    top: 0;
     width: 1.02em;
   }
 
   .hero-items .item-2 {
-    top: 0.56em;
+    top: 0.5em;
   }
 
   .hero-items .item-4 {
