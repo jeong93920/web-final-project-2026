@@ -1384,6 +1384,11 @@ body.no-scroll {
     text-align: center;
   }
 
+  .menu-head {
+    display: block;
+    margin-bottom: 20px;
+  }
+
   .menu-card {
     width: 260px;
     height: 360px;
@@ -1460,8 +1465,8 @@ body.no-scroll {
 
   .sub-items .item-1 {
     top: 6%;
-    right: -4%;
-    width: 150px;
+    right: 2%;
+    width: 105px;
   }
 
   .sub-items .item-2 {
