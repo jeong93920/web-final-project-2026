@@ -51,8 +51,8 @@
 
 | 요건 | 배치 위치 | 계획 |
 | --- | --- | --- |
-| 반응형 | 두 페이지 전체 | PC / 태블릿(1024px 이하) / 모바일(768px 이하) 세 단계로 나누고, 모바일에서는 GNB를 햄버거 메뉴로 바꿈. 휴대폰에서는 첫 화면을 글자 - 빵 사진 - 버튼 순서로 놓고, 큰 글자는 `vw` 단위로 화면 너비에 맞춤 |
-| 다크모드 | 헤더 오른쪽 버튼 | 버튼 클릭 시 body에 dark 클래스를 붙였다 떼서 CSS 변수 색상이 바뀌게 함 (두 페이지 모두) |
+| 반응형 | 두 페이지 전체 | PC / 태블릿(1024px 이하) / 모바일(768px 이하) 세 단계로 나누고, 모바일에서는 GNB를 햄버거 메뉴로 바꿈. 휴대폰 첫 화면도 PC처럼 빵이 글자와 겹치게 하고, 큰 글자와 빵은 `vw`, `em` 단위로 화면 너비에 맞춤 |
+| 다크모드 | 헤더 오른쪽 버튼 | 버튼 클릭 시 body에 dark 클래스를 붙였다 떼서 CSS 변수 색상이 바뀌게 함 (두 페이지 모두, 페이지를 옮겨도 유지) |
 | 모달 | 메인 - 매장 안내 / 문의하기 - 제출 후 | 메인에서는 '빵 나오는 시간' 모달, 문의하기에서는 성공 모달. 닫기 버튼, 바깥 배경 클릭, ESC 키로 닫힘 |
 | 폼 에러 확인 | 문의하기 폼 | 이름, 이메일, 연락처, 문의 내용 필수. 이메일과 연락처는 형식 검사, 잘못되면 입력칸 아래에 빨간 에러 메시지 |
 | 라이브러리 | 메인 메뉴 슬라이더, 전체 모션 | Swiper로 메뉴 슬라이드, GSAP으로 스크롤 모션 |
@@ -74,6 +74,7 @@ web-final-project-2026
 │   └── style.css   두 페이지 공통 스타일 (reset, 색상 변수, 반응형)
 ├── images          누끼(배경 제거)한 빵, 커피 이미지 (png)
 └── js
+    ├── theme.js    저장된 다크모드를 페이지가 열릴 때 바로 적용
     ├── script.js   공통 기능 (햄버거 메뉴, 다크모드, 모달, 맨 위로 버튼, GSAP 모션, Swiper)
     └── contact.js  문의 폼 유효성 검사
 ```
@@ -107,6 +108,7 @@ web-final-project-2026
 
 다크모드는 `js/script.js`의 `toggleDark` 함수와 `css/style.css`의 `body.dark` 색상 변수로 만들었습니다.
 흐름은 **버튼 클릭(이벤트) → toggleDark 함수 실행 → body에 dark 클래스 추가/제거 → CSS 변수 값이 바뀌면서 색상 변경** 순서입니다.
+고른 모드는 브라우저(`localStorage`)에 저장해서 다른 페이지로 이동해도 유지됩니다.
 
 ### 1) 이벤트 연결 - 어떤 요소에 어떤 이벤트를 걸었는지
 
@@ -121,7 +123,7 @@ web-final-project-2026
 ```js
 const themeBtn = document.querySelector('#themeBtn');   // 22번째 줄: id가 themeBtn인 버튼 선택
 
-themeBtn.addEventListener('click', toggleDark);         // 35번째 줄: 클릭하면 toggleDark 실행
+themeBtn.addEventListener('click', toggleDark);         // 37번째 줄: 클릭하면 toggleDark 실행
 ```
 
 - 이벤트 대상 요소 : `#themeBtn` (헤더의 다크모드 버튼)
@@ -134,17 +136,19 @@ themeBtn.addEventListener('click', toggleDark);         // 35번째 줄: 클릭�
 function toggleDark() {
   document.body.classList.toggle('dark');                 // ① body에 dark 클래스를 붙이거나 뗀다
 
-  // 지금 모드에 맞게 버튼 글자 바꾸기
+  // 지금 모드에 맞게 버튼 글자를 바꾸고, 다른 페이지에서도 유지되게 저장하기
   if (document.body.classList.contains('dark')) {         // ② 지금 dark 클래스가 있으면
     themeBtn.textContent = '라이트모드';                   //    버튼 글자를 '라이트모드'로
+    localStorage.setItem('theme', 'dark');                //    'dark'라고 저장
   } else {                                                // ③ 없으면
     themeBtn.textContent = '다크모드';                     //    다시 '다크모드'로
+    localStorage.setItem('theme', 'light');               //    'light'라고 저장
   }
 }
 ```
 
 ① 페이지 전체 색을 바꿔야 하니까 가장 바깥에 있는 `body`에 클래스를 붙입니다.
-② ③ 클래스를 바꾼 다음 `contains('dark')`로 지금 어떤 상태인지 확인해서, 버튼에 '다음에 누르면 바뀔 모드'가 보이도록 글자를 바꿉니다.
+② ③ 클래스를 바꾼 다음 `contains('dark')`로 지금 어떤 상태인지 확인해서, 버튼에 '다음에 누르면 바뀔 모드'가 보이도록 글자를 바꾸고, 지금 모드를 `localStorage`에 저장합니다.
 
 ### 3) JS에서 클래스를 추가·제거하는 방식
 
@@ -157,7 +161,20 @@ function toggleDark() {
 | 1번 클릭 | `<body class="dark">` | 라이트모드 |
 | 2번 클릭 | `<body class="">` | 다크모드 |
 
-새로고침하면 body에 dark 클래스가 없는 처음 상태로 돌아갑니다. (과제 기준에서 새로고침 시 초기화 허용)
+#### 다른 페이지로 이동해도 유지되는 방법
+
+페이지를 옮기면 새 HTML이 열리면서 body의 dark 클래스가 사라집니다. 그래서 `localStorage`(브라우저에 값을 저장하는 공간)에 저장한 값을 `js/theme.js`에서 읽어서 다시 붙입니다.
+
+```js
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark');
+}
+```
+
+- `theme.js`는 `<body>` 바로 다음에 불러옵니다. 맨 아래에서 불러오면 밝은 화면이 잠깐 보였다가 어두워지기 때문입니다.
+- 저장된 값이 없으면 (처음 방문) 라이트모드로 시작합니다.
+- 다크모드로 시작한 페이지의 버튼 글자는 `script.js`에서 '라이트모드'로 맞춥니다.
+- 뒤로 가기를 누르면 브라우저가 예전 화면을 그대로 보여줄 때가 있어서, 그때는 `pageshow` 이벤트로 새로고침해서 저장된 모드로 맞춥니다.
 
 ### 4) CSS에서 dark 클래스로 색이 바뀌는 원리 (JS와 CSS 연결)
 
@@ -205,6 +222,7 @@ body 안에 있는 요소들은 body의 변수 값을 물려받기 때문에 요
 | 이벤트 | `index.html`, `contact.html` / `js/script.js` | `#themeBtn` 버튼에 `addEventListener('click', toggleDark)` |
 | 함수 | `js/script.js` | `toggleDark()` 실행 |
 | 클래스 변화 | `js/script.js` | `document.body.classList.toggle('dark')` |
+| 모드 저장 | `js/script.js` → `js/theme.js` | `localStorage.setItem('theme', 'dark')`로 저장 → 다음 페이지에서 `getItem`으로 읽어 dark 클래스 추가 |
 | 색상 변화 | `css/style.css` | `body.dark`에서 `--bg-color` 등 변수 값 변경 → `var()`를 쓰는 요소 전체 색 변경 |
 
 ---
