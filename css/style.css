@@ -91,44 +91,11 @@ section {
   padding: 120px 0;
 }
 
-.section-head {
-  margin-bottom: 50px;
-}
-
-.section-label {
-  display: flex;
-  align-items: center;
-  margin-bottom: 16px;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.section-label span {
-  margin-right: 10px;
-  padding: 2px 10px;
-  border: 1px solid currentColor;
-  border-radius: 20px;
-  letter-spacing: 0;
-}
-
 .section-title {
   font-size: 56px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -2px;
-}
-
-/* 제목 안의 강조 글자 : 형광펜 칠한 느낌 */
-.section-title em {
-  font-style: normal;
-  background: linear-gradient(transparent 60%, var(--point-color) 60%);
-}
-
-/* 다크모드에서는 형광펜 색을 어둡게 해서 흰 글자가 잘 보이게 */
-body.dark .section-title em {
-  background: linear-gradient(transparent 60%, #7a6420 60%);
 }
 
 .section-desc {
@@ -189,11 +156,7 @@ body.dark .section-title em {
 }
 
 .logo span {
-  margin-left: 4px;
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
+  margin-left: 5px;
 }
 
 .gnb-list {
@@ -259,14 +222,6 @@ body.dark .section-title em {
   position: relative;
   z-index: 2;
   width: 100%;
-}
-
-.hero-label {
-  margin-bottom: 20px;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 2px;
 }
 
 .hero-title {
@@ -362,48 +317,6 @@ body.dark .section-title em {
   }
 }
 
-.scroll-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 20px;
-  z-index: 2;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  transform: translateX(-50%);
-}
-
-.scroll-hint::after {
-  content: '';
-  display: block;
-  width: 1px;
-  height: 40px;
-  margin: 8px auto 0;
-  background-color: var(--text-color);
-  animation: scrollLine 1.8s ease-in-out infinite;
-  transform-origin: top;
-}
-
-@keyframes scrollLine {
-  0% {
-    transform: scaleY(0);
-  }
-
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-
-  51% {
-    transform-origin: bottom;
-  }
-
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
-  }
-}
-
 /* ===== 흐르는 글자 띠 ===== */
 .marquee {
   padding: 40px 0;
@@ -429,7 +342,7 @@ body.dark .section-title em {
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 25s linear infinite;
+  animation: marquee 50s linear infinite;
 }
 
 .marquee-line.reverse .marquee-track {
@@ -437,8 +350,7 @@ body.dark .section-title em {
 }
 
 .marquee-track span {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -451,6 +363,10 @@ body.dark .section-title em {
 }
 
 /* ===== about (벤토 그리드) ===== */
+.about-title {
+  margin-bottom: 50px;
+}
+
 .bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -482,18 +398,6 @@ body.dark .section-title em {
 
 .bento-photo:hover img {
   transform: scale(1.05);
-}
-
-.bento-tag {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  background-color: var(--card-color);
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .bento-text {
@@ -560,6 +464,14 @@ body.dark .section-title em {
 /* ===== menu (Swiper) ===== */
 .menu {
   overflow: hidden;
+}
+
+/* 제목은 왼쪽, 안내 글은 오른쪽 끝 */
+.menu-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 30px;
 }
 
 .menu-swiper {
@@ -656,10 +568,8 @@ body.dark .section-title em {
   transition: background-color 0.4s;
 }
 
-.daily .section-title em,
-body.dark .daily .section-title em {
-  background: none;
-  color: var(--point-color);
+.daily-head {
+  margin-bottom: 50px;
 }
 
 .daily .section-desc {
@@ -704,27 +614,14 @@ body.dark .daily .section-title em {
   box-shadow: 0 0 0 6px rgba(242, 201, 76, 0.25);
 }
 
-.daily-hour {
-  width: 460px;
-}
-
 .daily-text {
   flex: 1;
-}
-
-.daily-tag {
-  display: inline-block;
-  margin-bottom: 10px;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  color: var(--point-color);
 }
 
 /* 속이 빈 외곽선 숫자 */
 .daily-time {
   display: block;
+  width: 460px;
   font-family: 'Bricolage Grotesque', sans-serif;
   font-size: 120px;
   font-weight: 800;
@@ -762,13 +659,9 @@ body.dark .daily .section-title em {
 }
 
 /* ===== instagram ===== */
-.insta-head .section-title em,
-body.dark .insta-head .section-title em {
-  font-family: 'Instrument Serif', serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  background: none;
+.insta-head {
+  margin-bottom: 50px;
+  text-align: center;
 }
 
 .insta {
@@ -813,10 +706,12 @@ body.dark .insta-head .section-title em {
   object-fit: cover;
 }
 
+/* 사진 아래에 손으로 쓴 것 같은 글씨 */
 .polaroid-text {
-  margin-top: 16px;
-  font-size: 18px;
-  font-weight: 600;
+  margin-top: 12px;
+  font-family: 'Nanum Pen Script', cursive;
+  font-size: 28px;
+  line-height: 1.2;
 }
 
 .polaroid-like {
@@ -857,17 +752,6 @@ body.dark .insta-head .section-title em {
 
 .visit-title {
   margin-bottom: 40px;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 88px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -4px;
-}
-
-.visit-title em {
-  font-family: 'Instrument Serif', serif;
-  font-weight: 400;
-  letter-spacing: 0;
 }
 
 .visit-list {
@@ -933,11 +817,10 @@ body.dark .insta-head .section-title em {
 }
 
 .sub-title {
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 200px;
+  font-size: 130px;
   font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -10px;
+  line-height: 1.2;
+  letter-spacing: -6px;
 }
 
 .sub-title .line {
@@ -949,14 +832,8 @@ body.dark .insta-head .section-title em {
   display: inline-block;
 }
 
-.sub-title em {
-  font-family: 'Instrument Serif', serif;
-  font-weight: 400;
-  letter-spacing: -4px;
-}
-
 .sub-desc {
-  margin-top: 30px;
+  margin-top: 20px;
   font-size: 18px;
   color: var(--muted-color);
 }
@@ -1293,10 +1170,6 @@ body.no-scroll {
     margin-top: 50px;
   }
 
-  .visit-title {
-    font-size: 72px;
-  }
-
   .visit-img img {
     height: 420px;
     min-height: 0;
@@ -1308,8 +1181,8 @@ body.no-scroll {
   }
 
   .sub-title {
-    font-size: 150px;
-    letter-spacing: -6px;
+    font-size: 100px;
+    letter-spacing: -4px;
   }
 
   .sub-items .item-1 {
@@ -1324,11 +1197,8 @@ body.no-scroll {
     margin-bottom: 40px;
   }
 
-  .daily-hour {
-    width: 280px;
-  }
-
   .daily-time {
+    width: 280px;
     font-size: 80px;
     letter-spacing: -3px;
   }
@@ -1345,7 +1215,9 @@ body.no-scroll {
     padding: 70px 0;
   }
 
-  .section-head {
+  .about-title,
+  .daily-head,
+  .insta-head {
     margin-bottom: 36px;
   }
 
@@ -1404,11 +1276,6 @@ body.no-scroll {
     padding: 36px 0 10px;
   }
 
-  .hero-label {
-    font-size: 11px;
-    letter-spacing: 1px;
-  }
-
   .hero-title {
     font-size: 21vw;
     letter-spacing: -0.05em;
@@ -1458,12 +1325,8 @@ body.no-scroll {
     width: 17%;
   }
 
-  .scroll-hint {
-    display: none;
-  }
-
   .marquee-track span {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .bento {
@@ -1547,8 +1410,8 @@ body.no-scroll {
   }
 
   .polaroid-text {
-    margin-top: 10px;
-    font-size: 14px;
+    margin-top: 8px;
+    font-size: 22px;
   }
 
   .polaroid-like {
@@ -1565,8 +1428,7 @@ body.no-scroll {
   }
 
   .visit-title {
-    font-size: 52px;
-    letter-spacing: -2px;
+    margin-bottom: 24px;
   }
 
   /* 화면 너비에 맞춰 글자 크기가 바뀌어서 작은 휴대폰에서도 잘리지 않음 */
@@ -1588,8 +1450,8 @@ body.no-scroll {
   }
 
   .sub-title {
-    font-size: 88px;
-    letter-spacing: -3px;
+    font-size: 56px;
+    letter-spacing: -2px;
   }
 
   .sub-desc {
@@ -1630,12 +1492,9 @@ body.no-scroll {
     margin-top: 0;
   }
 
-  .daily-hour {
+  .daily-time {
     width: auto;
     margin-bottom: 14px;
-  }
-
-  .daily-time {
     font-size: 60px;
     -webkit-text-stroke: 1.5px var(--dark-box-text);
   }
