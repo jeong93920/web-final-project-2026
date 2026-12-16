@@ -344,14 +344,14 @@ section {
   padding: 14px 0;
   background-color: var(--point-color);
   color: var(--on-point-color);
-  transform: rotate(-2deg);
+  transform: rotate(-1.2deg);
 }
 
 .marquee-line.reverse {
-  margin-top: -6px;
+  margin-top: 10px; /* 아래 띠가 위 띠의 글자를 가리지 않게 */
   background-color: var(--text-color);
   color: var(--bg-color);
-  transform: rotate(2deg);
+  transform: rotate(1.2deg);
 }
 
 .marquee-track {
@@ -863,9 +863,14 @@ section {
 }
 
 .sub-items .item-2 {
-  bottom: 0;
+  bottom: 30px;
   right: 34%;
   width: 170px;
+}
+
+/* 그림자가 아래에서 잘리지 않게 작게 */
+.sub-items .float-item img {
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
 }
 
 .sub-items .item-2 img {
