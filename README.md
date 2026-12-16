@@ -195,7 +195,8 @@ body.dark {
 매장 안내 박스(`.visit-inner`)는 반대로 `background-color: var(--text-color); color: var(--bg-color);`를 써서, 라이트모드에서는 검정 박스, 다크모드에서는 밝은 박스로 뒤집혀 보입니다.
 JS가 body에 `dark` 클래스를 붙이면 `body.dark` 선택자가 적용되면서 변수 값이 바뀌고, 변수를 쓰는 모든 요소의 색이 한 번에 바뀝니다.
 body 안에 있는 요소들은 body의 변수 값을 물려받기 때문에 대부분의 요소는 다크모드 스타일을 따로 쓸 필요가 없습니다.
-예외로 제목의 형광펜 색(`body.dark .section-title em`)과 오븐 타임의 노란 글자(`body.dark .daily-tag`)는 변수만으로는 글자가 잘 안 보여서 다크모드 색을 따로 정했습니다.
+예외로 제목의 형광펜 색(`body.dark .section-title em`)은 변수만으로는 글자가 잘 안 보여서 다크모드 색을 따로 정했습니다.
+오븐 타임 섹션(`.daily`)은 원래 어두운 배경이라 `--daily-bg-color` 변수를 따로 만들어서, 다크모드에서도 밝아지지 않고 어두운 배경을 유지합니다.
 
 또 `body`, `.header`, 카드 등에 `transition: background-color 0.4s`를 넣어서 색이 갑자기 바뀌지 않고 부드럽게 바뀌도록 했습니다.
 
