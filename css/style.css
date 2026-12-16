@@ -377,20 +377,27 @@ section {
 }
 
 /* ===== about (벤토 그리드) ===== */
-.about-title {
-  margin-bottom: 50px;
+.about-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
 }
 
+.about-text {
+  width: 430px;
+  color: var(--muted-color);
+}
+
+/* 왼쪽 두 칸에 매장 사진과 숫자 카드, 오른쪽 한 칸에 크루아상 카드를 길게 */
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 250px;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 430px 130px;
   gap: 16px;
 }
 
 .bento-item {
-  position: relative;
-  padding: 32px;
   border-radius: 10px;
   background-color: var(--card-color);
   overflow: hidden;
@@ -399,8 +406,6 @@ section {
 
 .bento-photo {
   grid-column: 1 / 3;
-  grid-row: 1 / 3;
-  padding: 0;
 }
 
 .bento-photo img {
@@ -414,66 +419,59 @@ section {
   transform: scale(1.05);
 }
 
-.bento-text {
-  grid-column: 3 / 5;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  color: var(--muted-color);
-}
-
-.bento-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-color);
-}
-
 .bento-num {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px;
 }
 
 .bento-num strong {
   font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 96px;
+  font-size: 68px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -4px;
+  letter-spacing: -3px;
 }
 
 .bento-num span {
   margin-left: 4px;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
 }
 
 .num-text {
+  flex: 1;
+  margin-left: 24px;
   color: var(--muted-color);
 }
 
+/* 크루아상을 카드보다 크게 해서 왼쪽 사진 위로 살짝 겹치게 */
 .bento-cut {
-  grid-column: 1 / 5;
+  position: relative;
+  grid-column: 3;
+  grid-row: 1 / 3;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  padding: 0 60px;
+  padding: 40px 32px 36px;
   background-color: var(--point-color);
   color: var(--on-point-color);
   overflow: visible;
 }
 
 .bento-cut img {
-  width: 260px;
+  width: 125%;
+  max-width: none;
+  margin-left: -32%;
   filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.2));
+  transform: rotate(-8deg);
 }
 
 .bento-cut p {
-  font-size: 48px;
+  font-size: 40px;
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -2px;
-  text-align: right;
 }
 
 /* ===== menu (Swiper) ===== */
@@ -1125,36 +1123,37 @@ body.no-scroll {
     padding: 80px 0 60px;
   }
 
+  .about-text {
+    width: 340px;
+  }
+
   .bento {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: auto;
-  }
-
-  .bento-photo {
-    grid-column: 1 / 3;
-    grid-row: auto;
-    height: 360px;
-  }
-
-  .bento-text,
-  .bento-cut {
-    grid-column: 1 / 3;
+    grid-template-rows: 360px 150px;
   }
 
   .bento-num {
-    min-height: 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0 22px;
+  }
+
+  .bento-num strong {
+    font-size: 52px;
+  }
+
+  .num-text {
+    flex: none;
+    margin: 8px 0 0;
+    font-size: 14px;
   }
 
   .bento-cut {
-    padding: 30px 40px;
-  }
-
-  .bento-cut img {
-    width: 180px;
+    padding: 36px 22px 28px;
   }
 
   .bento-cut p {
-    font-size: 40px;
+    font-size: 30px;
   }
 
   .visit-inner {
@@ -1211,7 +1210,7 @@ body.no-scroll {
     padding: 70px 0;
   }
 
-  .about-title,
+  .about-head,
   .daily-head,
   .insta-head {
     margin-bottom: 36px;
@@ -1327,46 +1326,29 @@ body.no-scroll {
     font-size: 20px;
   }
 
-  .bento {
-    gap: 12px;
-  }
-
-  .bento-photo {
-    height: 280px;
-  }
-
-  .bento-text {
+  .about-head {
     display: block;
   }
 
-  .bento-title {
-    margin-bottom: 16px;
+  .about-text {
+    width: auto;
+    margin-top: 16px;
+  }
+
+  /* 휴대폰에서는 사진 아래 왼쪽에 숫자 카드 2개, 오른쪽에 크루아상 카드 */
+  .bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 160px 160px;
+    gap: 12px;
   }
 
   .bento-num {
-    min-height: 160px;
-    padding: 22px 20px;
+    padding: 0 20px;
   }
 
-  .bento-num strong {
-    font-size: min(13vw, 72px);
-    letter-spacing: -2px;
-  }
-
-  .bento-num span {
-    margin-left: 2px;
-    font-size: 18px;
-  }
-
-  .num-text {
-    font-size: 14px;
-  }
-
-  /* 왼쪽에는 숫자 카드 2개, 오른쪽에는 크루아상 카드를 두 줄 높이로 */
   .bento-cut {
     grid-column: 2;
-    grid-row: 3 / 5;
-    flex-direction: column;
+    grid-row: 2 / 4;
     justify-content: center;
     padding: 20px 12px;
   }
@@ -1374,7 +1356,8 @@ body.no-scroll {
   .bento-cut img {
     width: 85%;
     max-width: 220px;
-    margin-bottom: 20px;
+    margin: 0 auto 20px;
+    transform: none;
   }
 
   .bento-cut p {
