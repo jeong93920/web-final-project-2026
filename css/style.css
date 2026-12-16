@@ -295,20 +295,20 @@ section {
 }
 
 .hero-items .item-1 {
-  top: calc(50% - 1em - 45px);
+  top: calc(50% - 0.88em - 45px);
   right: 0;
-  width: 1.05em;
+  width: 0.88em;
 }
 
 .hero-items .item-2 {
-  top: calc(50% - 0.22em - 45px);
-  right: 2.04em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
-  width: 0.42em;
+  top: calc(50% - 0.28em - 45px);
+  right: 1.98em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
+  width: 0.54em;
 }
 
 .hero-items .item-4 {
   top: calc(50% - 0.8em - 45px);
-  left: calc(50% + 0.2em);
+  left: calc(50% + 0.27em);
   width: 0.39em;
 }
 
@@ -1274,7 +1274,7 @@ body.no-scroll {
   /* 휴대폰에서도 PC처럼 빵이 글자와 겹치게. 글자와 빵 모두 화면 너비(vw)에 맞춰 커짐 */
   .hero {
     display: block;
-    padding: 76px 0 20px;
+    padding: 60px 0 20px;
   }
 
   .hero-title,
@@ -1306,7 +1306,7 @@ body.no-scroll {
   }
 
   .hero-items {
-    top: 76px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
+    top: 60px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
     height: auto;
   }
 
@@ -1316,17 +1316,17 @@ body.no-scroll {
   }
 
   .hero-items .item-1 {
-    top: -0.36em;
-    width: 1.22em;
+    top: -0.2em;
+    width: 1.02em;
   }
 
   .hero-items .item-2 {
-    top: 0.62em;
+    top: 0.56em;
   }
 
   .hero-items .item-4 {
     top: 0;
-    left: 1.88em;
+    left: 1.98em;
     width: 0.42em;
   }
 
