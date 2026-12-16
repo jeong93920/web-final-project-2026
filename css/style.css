@@ -660,7 +660,7 @@ body.dark .daily .section-title em {
 /* 다크모드에서는 이 섹션이 밝아지니까 노란 글자를 진하게 */
 body.dark .daily .section-title em,
 body.dark .daily-tag {
-  color: #a8800f;
+  color: #846200;
 }
 
 .daily .section-desc {
@@ -763,7 +763,8 @@ body.dark .daily-tag {
 }
 
 /* ===== instagram ===== */
-.insta-head .section-title em {
+.insta-head .section-title em,
+body.dark .insta-head .section-title em {
   font-family: 'Instrument Serif', serif;
   font-style: italic;
   font-weight: 400;
@@ -771,100 +772,71 @@ body.dark .daily-tag {
   background: none;
 }
 
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.insta-item {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 20px;
+.insta {
+  background-color: var(--sub-bg-color);
   overflow: hidden;
+  transition: background-color 0.4s;
 }
 
-/* 첫 번째 사진은 2칸 x 2칸으로 크게 */
-.insta-big {
-  grid-column: span 2;
-  grid-row: span 2;
-}
-
-/* 사진 대신 글자가 들어간 칸 */
-.insta-note {
+/* 폴라로이드 사진을 옆으로 나란히 놓고 조금씩 겹침 */
+.polaroid-list {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px;
-  background-color: var(--point-color);
+  justify-content: center;
+  padding: 20px 0 60px;
+}
+
+.polaroid {
+  width: 300px;
+  margin: 0 -8px;
+  padding: 14px 14px 20px;
+  background-color: #ffffff;
   color: #141414;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+  transform: rotate(-4deg);
+  transition: transform 0.4s;
 }
 
-.insta-note p {
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.3;
+/* 짝수 번째 사진은 반대로 기울이고 조금 아래로 */
+.polaroid:nth-child(even) {
+  transform: translateY(36px) rotate(3deg);
 }
 
-.insta-note span {
+/* 마우스를 올리면 똑바로 서면서 맨 앞으로 */
+.polaroid:hover {
+  position: relative;
+  z-index: 1;
+  transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.polaroid-text {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.polaroid-like {
+  color: #6b6760;
   font-size: 14px;
 }
 
-.insta-note::after {
-  display: none;
+.insta-tag {
+  margin-top: 20px;
+  color: var(--muted-color);
+  text-align: center;
 }
 
-.insta-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s;
-}
-
-.insta-item::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.insta-like {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 1;
-  color: #ffffff;
-  font-family: 'Bricolage Grotesque', sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  opacity: 0;
-  transform: translate(-50%, -30%);
-  transition: opacity 0.4s, transform 0.4s;
-}
-
-.insta-item:hover img {
-  transform: scale(1.08);
-}
-
-.insta-item:hover::after {
-  opacity: 1;
-}
-
-.insta-item:hover .insta-like {
-  opacity: 1;
-  transform: translate(-50%, -50%);
+.insta-tag strong {
+  margin-right: 8px;
+  color: var(--text-color);
 }
 
 /* ===== visit ===== */
-.visit {
-  padding-top: 0;
-}
-
 .visit-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1321,7 +1293,8 @@ body.no-scroll {
   }
 
   .visit-img img {
-    min-height: 300px;
+    height: 420px;
+    min-height: 0;
   }
 
   .footer-logo {
@@ -1542,20 +1515,28 @@ body.no-scroll {
     height: 180px;
   }
 
-  .insta-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+  /* 휴대폰에서는 두 장씩 두 줄로 */
+  .polaroid-list {
+    flex-wrap: wrap;
+    padding: 0 0 40px;
   }
 
-  .insta-note {
-    padding: 16px;
+  .polaroid {
+    width: 50%;
+    margin: 0 -2px 10px;
+    padding: 8px 8px 12px;
   }
 
-  .insta-note p {
-    font-size: 18px;
+  .polaroid:nth-child(even) {
+    transform: translateY(20px) rotate(3deg);
   }
 
-  .insta-note span {
+  .polaroid-text {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .polaroid-like {
     font-size: 12px;
   }
 
