@@ -719,12 +719,10 @@ section {
   object-fit: cover;
 }
 
-/* 사진 아래에 손으로 쓴 것 같은 글씨 */
 .polaroid-text {
-  margin-top: 12px;
-  font-family: 'Nanum Pen Script', cursive;
-  font-size: 28px;
-  line-height: 1.2;
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .polaroid-like {
@@ -1416,8 +1414,8 @@ body.no-scroll {
   }
 
   .polaroid-text {
-    margin-top: 8px;
-    font-size: 22px;
+    margin-top: 10px;
+    font-size: 14px;
   }
 
   .polaroid-like {
