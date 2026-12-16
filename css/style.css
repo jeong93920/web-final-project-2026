@@ -1278,7 +1278,6 @@ body.no-scroll {
     font-size: 52px;
   }
 
-  /* 태블릿부터는 세로 타임라인으로 */
   .visit-inner {
     display: block;
     padding: 50px 40px;
@@ -1462,13 +1461,7 @@ body.no-scroll {
   }
 
   .bento {
-    grid-template-columns: 1fr;
-  }
-
-  .bento-photo,
-  .bento-text,
-  .bento-cut {
-    grid-column: auto;
+    gap: 12px;
   }
 
   .bento-photo {
@@ -1484,25 +1477,41 @@ body.no-scroll {
   }
 
   .bento-num {
-    min-height: 180px;
+    min-height: 160px;
+    padding: 22px 20px;
   }
 
   .bento-num strong {
-    font-size: 72px;
+    font-size: min(13vw, 72px);
+    letter-spacing: -2px;
   }
 
+  .bento-num span {
+    margin-left: 2px;
+    font-size: 18px;
+  }
+
+  .num-text {
+    font-size: 14px;
+  }
+
+  /* 왼쪽에는 숫자 카드 2개, 오른쪽에는 크루아상 카드를 두 줄 높이로 */
   .bento-cut {
+    grid-column: 2;
+    grid-row: 3 / 5;
     flex-direction: column;
-    padding: 30px;
+    justify-content: center;
+    padding: 20px 12px;
   }
 
   .bento-cut img {
-    width: 150px;
-    margin-bottom: 10px;
+    width: 85%;
+    max-width: 220px;
+    margin-bottom: 20px;
   }
 
   .bento-cut p {
-    font-size: 40px;
+    font-size: min(7.4vw, 44px);
     text-align: center;
   }
 
