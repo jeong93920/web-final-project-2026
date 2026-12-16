@@ -1271,43 +1271,29 @@ body.no-scroll {
     display: none;
   }
 
-  /* 휴대폰에서는 글자 - 빵 - 버튼 순서로 보이게 (아래 여백은 버튼 자리) */
+  /* 휴대폰에서도 PC처럼 빵이 글자와 겹치게. 글자와 빵 모두 화면 너비(vw)에 맞춰 커짐 */
   .hero {
     display: block;
-    padding: 36px 0 96px;
+    padding: 76px 0 20px;
   }
 
-  /* 버튼이 .hero를 기준으로 맨 아래에 붙도록 */
-  .hero-inner {
-    position: static;
-  }
-
-  .hero-title {
-    font-size: 21vw;
-    letter-spacing: -0.05em;
-  }
-
-  .hero-title .line-2 {
-    padding-left: 5vw;
-    text-align: left;
+  .hero-title,
+  .hero-items {
+    font-size: 24.5vw;
   }
 
   .hero-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    margin-top: 24px;
+    display: block;
+    margin-top: 32px;
   }
 
   .hero-desc {
+    margin-bottom: 24px;
     font-size: 16px;
   }
 
   .hero-btns {
     display: flex;
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    bottom: 10px;
   }
 
   .hero-btns .btn {
@@ -1320,11 +1306,8 @@ body.no-scroll {
   }
 
   .hero-items {
-    position: relative;
-    max-width: 600px;
+    top: 76px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
     height: auto;
-    aspect-ratio: 10 / 7; /* 화면이 넓어져도 같은 비율로 커지게 */
-    margin: 26px auto 0;
   }
 
   /* 그림자가 섹션 아래에서 잘리지 않게 작게 */
@@ -1333,21 +1316,18 @@ body.no-scroll {
   }
 
   .hero-items .item-1 {
-    top: 0;
-    right: 2%;
-    width: 57%;
+    top: -0.36em;
+    width: 1.22em;
   }
 
   .hero-items .item-2 {
-    top: 50%;
-    right: 49%;
-    width: 31%;
+    top: 0.84em;
   }
 
   .hero-items .item-4 {
-    top: 5%;
-    left: 5%;
-    width: 17%;
+    top: 0;
+    left: 1.88em;
+    width: 0.42em;
   }
 
   /* 글자 띠도 화면 너비에 맞춰 같이 작아지게 */
