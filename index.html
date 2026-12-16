@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
   <header class="header">
@@ -78,25 +78,23 @@
       </div>
     </div>
 
-    <!-- 2. 브랜드 소개 (크루아상 해부도) -->
+    <!-- 2. 브랜드 소개 (누르면 한 입씩 먹는 크루아상) -->
     <section class="about" id="about">
-      <div class="inner">
-        <h2 class="section-title">오드크럼은 부스러기가<br>많이 떨어지는 빵집이에요</h2>
-        <p class="about-text">
-          크럼(crumb)은 빵 부스러기라는 뜻이에요. 결이 잘 살아난 크루아상은 한 입만 먹어도 부스러기가 우수수 떨어져요.
-          조금 이상하지만(odd) 저희는 그게 좋아서 이름으로 지었어요.
-        </p>
-
-        <div class="bread">
-          <img class="bread-img" src="images/croissant.png" alt="결이 살아있는 버터 크루아상">
-          <img class="bread-crumb" src="images/crumbs.png" alt="크루아상에서 떨어진 빵 부스러기">
-          <ul class="bread-list">
-            <li class="bread-point point-1"><strong>버터 23g</strong>하나에 들어가는 양</li>
-            <li class="bread-point point-2"><strong>3번 접기</strong>버터를 겹쳐서 결 만들기</li>
-            <li class="bread-point point-3"><strong>48시간</strong>반죽을 재우는 시간</li>
-            <li class="bread-point point-4"><strong>부스러기</strong>접시를 꼭 받치고 드세요</li>
-          </ul>
+      <div class="inner about-inner">
+        <div class="about-head">
+          <h2 class="section-title">부스러기가 많이<br>떨어지는 빵집</h2>
+          <p class="section-desc">크럼(crumb)은 빵 부스러기라는 뜻이에요.</p>
         </div>
+
+        <button type="button" class="bread" id="breadBtn" aria-label="크루아상 한 입 먹기">
+          <img class="bread-0" src="images/croissant.png" alt="버터 크루아상">
+          <img class="bread-1" src="images/croissant-1.png" alt="한 입 먹은 크루아상">
+          <img class="bread-2" src="images/croissant-2.png" alt="두 입 먹은 크루아상">
+          <img class="bread-3" src="images/croissant-3.png" alt="세 입 먹은 크루아상">
+          <img class="bread-crumb" src="images/crumbs.png" alt="크루아상에서 떨어진 부스러기">
+        </button>
+
+        <p class="bread-text" id="breadText" aria-live="polite">크루아상을 눌러서 먹어보세요.</p>
       </div>
     </section>
 
@@ -347,6 +345,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/script.js?v=21"></script>
+  <script src="js/script.js?v=22"></script>
 </body>
 </html>

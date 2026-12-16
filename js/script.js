@@ -86,6 +86,36 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// ===== 크루아상 한 입씩 먹기 (메인에만 있음) =====
+const breadBtn = document.querySelector('#breadBtn');
+const breadText = document.querySelector('#breadText');
+
+// 먹은 횟수(0~4)에 맞춰 보여줄 문장
+const breadTexts = [
+  '크루아상을 눌러서 먹어보세요.',
+  '하나에 버터가 23g 들어가요.',
+  '버터를 세 번 접어서 결을 만들어요.',
+  '반죽은 48시간 동안 재워요.',
+  '부스러기만 남았네요. 한 번 더 누르면 새 빵이 나와요.'
+];
+let bite = 0;
+
+function eatBread() {
+  bite = bite + 1;
+
+  // 다 먹었으면 처음으로
+  if (bite > 4) {
+    bite = 0;
+  }
+
+  breadBtn.className = 'bread bite-' + bite;
+  breadText.textContent = breadTexts[bite];
+}
+
+if (breadBtn) {
+  breadBtn.addEventListener('click', eatBread);
+}
+
 // ===== GSAP 모션 =====
 gsap.registerPlugin(ScrollTrigger);
 
@@ -122,21 +152,7 @@ floatItems.forEach(function (item) {
   });
 });
 
-// 3) 브랜드 소개 : 부스러기가 크루아상 아래로 떨어짐 (메인에만 있음)
-if (document.querySelector('.bread-crumb')) {
-  gsap.from('.bread-crumb', {
-    y: -150,
-    opacity: 0,
-    duration: 1,
-    ease: 'bounce.out',
-    scrollTrigger: {
-      trigger: '.bread-crumb',
-      start: 'top 85%'
-    }
-  });
-}
-
-// 4) 오븐 타임 : 스크롤을 내리면 시간이 하나씩 왼쪽에서 나타남
+// 3) 오븐 타임 : 스크롤을 내리면 시간이 하나씩 왼쪽에서 나타남
 const dailyItems = document.querySelectorAll('.daily-item');
 
 dailyItems.forEach(function (item) {
@@ -151,7 +167,7 @@ dailyItems.forEach(function (item) {
   });
 });
 
-// 5) 폴라로이드 사진이 한 장씩 나타남 (메인에만 있음)
+// 4) 폴라로이드 사진이 한 장씩 나타남 (메인에만 있음)
 if (document.querySelector('.polaroid-list')) {
   gsap.from('.polaroid', {
     opacity: 0,
@@ -164,7 +180,7 @@ if (document.querySelector('.polaroid-list')) {
   });
 }
 
-// 6) 푸터의 큰 로고가 아래에서 올라옴
+// 5) 푸터의 큰 로고가 아래에서 올라옴
 gsap.from('.footer-logo span', {
   yPercent: 100,
   duration: 1.2,
