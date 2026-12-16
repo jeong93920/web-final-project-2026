@@ -86,36 +86,6 @@ topBtn.addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ===== 크루아상 한 입씩 먹기 (메인에만 있음) =====
-const breadBtn = document.querySelector('#breadBtn');
-const breadText = document.querySelector('#breadText');
-
-// 먹은 횟수(0~4)에 맞춰 보여줄 문장
-const breadTexts = [
-  '크루아상을 눌러서 먹어보세요.',
-  '하나에 버터가 23g 들어가요.',
-  '버터를 세 번 접어서 결을 만들어요.',
-  '반죽은 48시간 동안 재워요.',
-  '부스러기만 남았네요. 한 번 더 누르면 새 빵이 나와요.'
-];
-let bite = 0;
-
-function eatBread() {
-  bite = bite + 1;
-
-  // 다 먹었으면 처음으로
-  if (bite > 4) {
-    bite = 0;
-  }
-
-  breadBtn.className = 'bread bite-' + bite;
-  breadText.textContent = breadTexts[bite];
-}
-
-if (breadBtn) {
-  breadBtn.addEventListener('click', eatBread);
-}
-
 // ===== GSAP 모션 =====
 gsap.registerPlugin(ScrollTrigger);
 
