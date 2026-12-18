@@ -1,0 +1,1556 @@
+/* ===== reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* ===== 색상 변수 ===== */
+:root {
+  --bg-color: #f4f1ea;
+  --sub-bg-color: #ebe6dc;
+  --card-color: #ffffff;
+  --text-color: #141414;
+  --muted-color: #6b6760;
+  --point-color: #f2c94c;
+  --on-point-color: #141414;
+  --line-color: #d9d3c7;
+  --error-color: #e5484d;
+
+  /* 오븐 타임, 매장 안내 박스 색 (두 모드 모두 어두운 배경) */
+  --dark-box-color: #141414;
+  --dark-box-text: #f4f1ea;
+}
+
+/* 다크모드일 때 바뀌는 색상 */
+body.dark {
+  --bg-color: #121212;
+  --sub-bg-color: #1b1b1b;
+  --card-color: #1f1f1f;
+  --text-color: #f4f1ea;
+  --muted-color: #a39e95;
+  --point-color: #f2c94c;
+  --on-point-color: #141414;
+  --line-color: #333333;
+  --error-color: #ff6b6b;
+  --dark-box-color: #000000;
+}
+
+/* ===== 공통 ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 120px 0;
+}
+
+.section-title {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -2px;
+}
+
+.section-desc {
+  margin-top: 16px;
+  color: var(--muted-color);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 30px;
+  border: 1.5px solid var(--text-color);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.btn-main {
+  border-color: var(--point-color);
+  background-color: var(--point-color);
+  color: var(--on-point-color);
+}
+
+.btn-main:hover {
+  border-color: var(--text-color);
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+.btn-line:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* ===== header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--line-color);
+  background-color: var(--bg-color);
+  transition: background-color 0.4s;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  margin-left: 5px;
+}
+
+.gnb-list {
+  display: flex;
+}
+
+.gnb-list li {
+  margin: 0 18px;
+}
+
+.gnb-list a {
+  position: relative;
+  font-weight: 500;
+}
+
+/* 메뉴에 마우스를 올리면 밑줄이 왼쪽부터 그려짐 */
+.gnb-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.gnb-list a:hover::after,
+.gnb-list a.on::after {
+  transform: scaleX(1);
+}
+
+.theme-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--text-color);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-btn:hover {
+  background-color: var(--text-color);
+  color: var(--bg-color);
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* 햄버거 버튼의 세 줄. active가 붙으면 X 모양이 됨 */
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px 0;
+  background-color: var(--text-color);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.menu-btn.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== hero ===== */
+/* 첫 화면을 꽉 채우고, 아래보다 위 여백을 조금 더 넓게 */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: calc(100vh - 72px);
+  padding: 70px 0 40px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* 제목과 빵의 글자 크기를 같게 해서, 빵 위치와 크기를 em으로 글자에 맞춤 */
+.hero-title,
+.hero-items {
+  font-size: min(23vw, 35vh, 330px); /* 화면 너비와 높이에 맞춰 커지고 330px까지만 */
+}
+
+.hero-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+
+/* 글자가 아래에서 올라오는 효과를 위해 줄마다 overflow를 숨김 (문의하기 제목도 같이) */
+.hero-title .line,
+.sub-title .line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title .line span,
+.sub-title .line span {
+  display: inline-block;
+}
+
+/* ODD는 왼쪽, CRUMB은 오른쪽 끝에 맞춤 */
+.hero-title .line-2 {
+  padding-right: 0.05em; /* 자간이 좁아서 마지막 글자가 잘리지 않게 */
+  text-align: right;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--point-color);
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 70px;
+}
+
+.hero-desc {
+  font-size: 18px;
+}
+
+.hero-btns .btn {
+  margin-left: 8px;
+}
+
+/* 누끼 빵들 위치 : 글자와 같은 너비(1160px) 안에서 자리를 잡음 */
+.hero-items {
+  position: absolute;
+  top: -45px; /* 글자 아래에 소개 문구가 있어서 빵도 그만큼 위로 */
+  left: 0;
+  right: 0;
+  width: calc(100% - 40px);
+  max-width: 1160px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.hero-items .float-item {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.float-item img {
+  width: 100%;
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.18));
+  animation: floating 8s ease-in-out infinite;
+}
+
+.hero-items .item-1 {
+  top: calc(50% - 0.7em); /* 끝부분이 B에 살짝 겹치게 */
+  right: 0;
+  width: 0.88em;
+}
+
+.hero-items .item-2 {
+  top: calc(50% - 0.34em);
+  right: 1.92em; /* ODD와 CRUMB 사이에 걸쳐서 글자를 조금씩만 덮게 */
+  width: 0.66em;
+}
+
+.hero-items .item-3 {
+  top: calc(50% - 0.8em);
+  left: calc(50% + 0.27em);
+  width: 0.39em;
+}
+
+.hero-items .item-2 img {
+  animation-delay: -1.5s;
+}
+
+.hero-items .item-3 img {
+  animation-delay: -4.5s;
+}
+
+/* 위아래로 살짝 떠다니는 애니메이션 (transform은 JS가 쓰니까 translate 속성 사용) */
+@keyframes floating {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* ===== 흐르는 글자 띠 ===== */
+.marquee {
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+.marquee-line {
+  width: 110%;
+  margin-left: -5%;
+  padding: 14px 0;
+  background-color: var(--point-color);
+  color: var(--on-point-color);
+  transform: rotate(-1.2deg);
+}
+
+.marquee-line.reverse {
+  margin-top: 10px; /* 아래 띠가 위 띠의 글자를 가리지 않게 */
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  transform: rotate(1.2deg);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.marquee-line.reverse .marquee-track {
+  animation-direction: reverse;
+}
+
+.marquee-track span {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 같은 글자를 두 번 넣고 절반만큼 이동시키면 끊김 없이 반복됨 */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== about (벤토 그리드) ===== */
+.about-title {
+  margin-bottom: 50px;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 250px;
+  gap: 16px;
+}
+
+.bento-item {
+  position: relative;
+  padding: 32px;
+  border-radius: 10px;
+  background-color: var(--card-color);
+  overflow: hidden;
+  transition: background-color 0.4s;
+}
+
+.bento-photo {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  padding: 0;
+}
+
+.bento-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.bento-photo:hover img {
+  transform: scale(1.05);
+}
+
+.bento-text {
+  grid-column: 3 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted-color);
+}
+
+.bento-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.bento-num {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.bento-num strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -4px;
+}
+
+.bento-num span {
+  margin-left: 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.num-text {
+  color: var(--muted-color);
+}
+
+.bento-cut {
+  grid-column: 1 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  background-color: var(--point-color);
+  color: var(--on-point-color);
+  overflow: visible;
+}
+
+.bento-cut img {
+  width: 260px;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.2));
+}
+
+.bento-cut p {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -2px;
+  text-align: right;
+}
+
+/* ===== menu (Swiper) ===== */
+.menu {
+  overflow: hidden;
+}
+
+/* 제목은 왼쪽, 안내 글은 오른쪽 끝 */
+.menu-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.menu-swiper {
+  padding: 10px max(20px, calc((100% - 1160px) / 2)) 0;
+}
+
+.menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 320px;
+  height: 430px;
+  padding: 28px;
+  border-radius: 10px;
+  background-color: var(--card-color);
+  cursor: grab;
+  transition: background-color 0.4s;
+}
+
+.menu-card img {
+  width: 82%;
+  height: 230px;
+  margin: 20px auto 0;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.18));
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 카드에 마우스를 올리면 빵이 통통 튀듯 커지면서 기울어짐 */
+.menu-card:hover img {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.menu-tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.menu-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.menu-info p {
+  font-size: 15px;
+  color: var(--muted-color);
+}
+
+.menu-info .price {
+  display: inline-block;
+  margin-top: 10px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu-info .price::after {
+  content: '원';
+}
+
+.menu-swiper > .swiper-scrollbar.swiper-scrollbar-horizontal {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  height: 3px;
+  margin-top: 40px;
+  background-color: var(--line-color);
+}
+
+.menu-swiper .swiper-scrollbar-drag {
+  background-color: var(--text-color);
+}
+
+/* ===== daily (세로 타임라인) ===== */
+/* 메뉴 섹션(흰색 카드)과 다르게 어두운 배경 + 큰 외곽선 숫자로 구성 */
+.daily {
+  background-color: var(--dark-box-color);
+  color: var(--dark-box-text);
+  overflow: hidden;
+  transition: background-color 0.4s;
+}
+
+.daily-head {
+  margin-bottom: 50px;
+}
+
+.daily .section-desc {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.daily-list {
+  position: relative;
+}
+
+/* 위에서 아래로 이어지는 선 */
+.daily-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 27px;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(128, 128, 128, 0.4);
+}
+
+/* 시간 - 설명 - 빵 사진을 한 줄로 */
+.daily-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 30px 0 30px 70px;
+}
+
+/* 선 위의 동그란 점 */
+.daily-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background-color: var(--point-color);
+  box-shadow: 0 0 0 6px rgba(242, 201, 76, 0.25);
+}
+
+.daily-text {
+  flex: 1;
+}
+
+/* 속이 빈 외곽선 숫자 */
+.daily-time {
+  display: block;
+  width: 460px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -5px;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--dark-box-text);
+  transition: color 0.4s;
+}
+
+/* 마우스를 올리면 숫자 속이 채워짐 */
+.daily-item:hover .daily-time {
+  color: var(--dark-box-text);
+}
+
+.daily-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  transform: rotate(-12deg);
+  transition: transform 0.4s;
+}
+
+.daily-item:hover img {
+  transform: rotate(8deg) scale(1.1);
+}
+
+.daily-item h3 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.daily-item p {
+  opacity: 0.7;
+}
+
+/* ===== instagram ===== */
+.insta {
+  background-color: var(--sub-bg-color);
+  overflow: hidden;
+  transition: background-color 0.4s;
+}
+
+.insta-head {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+/* 폴라로이드 사진을 옆으로 나란히 놓고 조금씩 겹침 */
+.polaroid-list {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 60px;
+}
+
+.polaroid {
+  position: relative;
+  width: 300px;
+  margin: 0 -8px;
+  padding: 14px 14px 20px;
+  background-color: #ffffff;
+  color: var(--on-point-color);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+  transform: rotate(-4deg);
+  transition: transform 0.4s;
+}
+
+/* 짝수 번째 사진은 반대로 기울이고 조금 아래로 */
+.polaroid:nth-child(even) {
+  top: 36px;
+  transform: rotate(3deg);
+}
+
+/* 마우스를 올리면 똑바로 서면서 맨 앞으로 */
+.polaroid:hover {
+  z-index: 1;
+  transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.polaroid-text {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.polaroid-like {
+  font-size: 14px;
+  color: #6b6760;
+}
+
+.insta-tag {
+  margin-top: 20px;
+  color: var(--muted-color);
+  text-align: center;
+}
+
+.insta-tag strong {
+  margin-right: 8px;
+  color: var(--text-color);
+}
+
+/* ===== visit ===== */
+.visit-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  width: calc(100% - 40px);
+  padding: 60px;
+  border-radius: 12px;
+  background-color: var(--dark-box-color);
+  color: var(--dark-box-text);
+  transition: background-color 0.4s;
+}
+
+/* 어두운 박스 안이라서 버튼에 마우스를 올리면 밝은 색으로 */
+.visit-inner .btn-main:hover {
+  border-color: var(--dark-box-text);
+  background-color: var(--dark-box-text);
+  color: var(--dark-box-color);
+}
+
+.visit-title {
+  margin-bottom: 40px;
+}
+
+.visit-list {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  margin-bottom: 36px;
+}
+
+.visit-list dt,
+.visit-list dd {
+  padding: 14px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.visit-list dt {
+  opacity: 0.6;
+}
+
+.visit-img img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* ===== footer ===== */
+.footer {
+  padding: 80px 0 100px; /* TOP 버튼이 글자를 가리지 않게 아래 여백을 넉넉히 */
+  overflow: hidden;
+}
+
+.footer-logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 200px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -10px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 스크롤해서 푸터가 보이면 글자가 아래에서 올라옴 (JS) */
+.footer-logo span {
+  display: inline-block;
+}
+
+.footer-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-color);
+  font-size: 14px;
+  color: var(--muted-color);
+}
+
+/* ===== contact page ===== */
+.sub-visual {
+  position: relative;
+  padding: 100px 0 60px;
+  overflow: hidden;
+}
+
+.sub-title {
+  font-size: 130px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -6px;
+}
+
+.sub-desc {
+  margin-top: 20px;
+  font-size: 18px;
+  color: var(--muted-color);
+}
+
+.sub-items .float-item {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sub-items .item-1 {
+  top: 20%;
+  right: 8%;
+  width: 300px;
+}
+
+.sub-items .item-2 {
+  right: 34%;
+  bottom: 30px;
+  width: 170px;
+}
+
+/* 그림자가 아래에서 잘리지 않게 작게 */
+.sub-items .float-item img {
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
+}
+
+.sub-items .item-2 img {
+  animation-delay: -3s;
+}
+
+.contact {
+  padding-top: 40px;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.contact-type li {
+  padding: 20px 0;
+  border-top: 1px solid var(--line-color);
+  color: var(--muted-color);
+}
+
+.contact-type strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 18px;
+  color: var(--text-color);
+}
+
+.contact-tel {
+  margin-top: 20px;
+  padding: 28px;
+  border-radius: 10px;
+  background-color: var(--point-color);
+  color: var(--on-point-color);
+}
+
+.contact-tel strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 32px;
+}
+
+.contact-form {
+  padding: 48px;
+  border-radius: 12px;
+  background-color: var(--card-color);
+  transition: background-color 0.4s;
+}
+
+.form-row {
+  margin-bottom: 28px;
+}
+
+.form-row label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--error-color);
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-bottom: 1.5px solid var(--line-color);
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 17px;
+  transition: border-color 0.3s;
+}
+
+.form-row select option {
+  background-color: var(--card-color);
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-bottom-color: var(--text-color);
+}
+
+/* 유효성 검사에 걸렸을 때 */
+.form-row .error {
+  border-bottom-color: var(--error-color);
+}
+
+.error-msg {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error-color);
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* ===== 모달 ===== */
+body.no-scroll {
+  overflow: hidden;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 30px 30px;
+  border-radius: 10px;
+  background-color: var(--card-color);
+  text-align: center;
+  animation: modalUp 0.4s ease-out;
+}
+
+@keyframes modalUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.modal-img {
+  width: 150px;
+  margin: -110px auto 10px;
+  filter: drop-shadow(0 20px 20px rgba(0, 0, 0, 0.25));
+}
+
+.modal-title {
+  margin-bottom: 16px;
+  font-size: 26px;
+}
+
+.modal-text {
+  margin-bottom: 28px;
+  color: var(--muted-color);
+}
+
+.time-table {
+  width: 100%;
+  margin-bottom: 28px;
+  border-collapse: collapse;
+}
+
+.time-table caption {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--muted-color);
+}
+
+.time-table th,
+.time-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line-color);
+}
+
+.time-table td:first-child {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+}
+
+/* ===== 맨 위로 버튼 ===== */
+.top-btn {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 50;
+  width: 54px;
+  height: 54px;
+  border: 1.5px solid var(--bg-color); /* 같은 색 배경 위에서도 버튼이 보이게 */
+  border-radius: 50%;
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+.top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ===== 태블릿 ===== */
+@media (max-width: 1024px) {
+  section {
+    padding: 90px 0;
+  }
+
+  .section-title {
+    font-size: 44px;
+  }
+
+  .gnb-list li {
+    margin: 0 10px;
+  }
+
+  /* 세로로 긴 태블릿에서 위아래가 비지 않게 높이를 내용에 맞춤 */
+  .hero {
+    min-height: auto;
+  }
+
+  .bento {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .bento-photo {
+    grid-column: 1 / 3;
+    grid-row: auto;
+    height: 360px;
+  }
+
+  .bento-text,
+  .bento-cut {
+    grid-column: 1 / 3;
+  }
+
+  .bento-num {
+    min-height: 220px;
+  }
+
+  .bento-cut {
+    padding: 30px 40px;
+  }
+
+  .bento-cut img {
+    width: 180px;
+  }
+
+  .bento-cut p {
+    font-size: 40px;
+  }
+
+  .daily-time {
+    width: 280px;
+    font-size: 80px;
+    letter-spacing: -3px;
+  }
+
+  .daily-item img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .visit-inner {
+    display: block;
+    padding: 50px 40px;
+  }
+
+  .visit-img {
+    margin-top: 50px;
+  }
+
+  .visit-img img {
+    height: 420px;
+    min-height: 0;
+  }
+
+  .footer-logo {
+    font-size: 140px;
+    letter-spacing: -6px;
+  }
+
+  .sub-title {
+    font-size: 100px;
+    letter-spacing: -4px;
+  }
+
+  .sub-items .item-1 {
+    width: 220px;
+  }
+
+  .contact-inner {
+    display: block;
+  }
+
+  .contact-info {
+    margin-bottom: 40px;
+  }
+}
+
+/* ===== 모바일 ===== */
+@media (max-width: 768px) {
+  section {
+    padding: 70px 0;
+  }
+
+  .about-title,
+  .daily-head,
+  .insta-head {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: 34px;
+    letter-spacing: -1px;
+  }
+
+  .header-btns {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-btn {
+    display: block;
+    margin-left: 12px;
+    padding: 4px;
+  }
+
+  .gnb {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    border-bottom: 1px solid var(--line-color);
+    background-color: var(--bg-color);
+  }
+
+  .gnb.open {
+    display: block;
+  }
+
+  .gnb-list {
+    flex-direction: column;
+  }
+
+  .gnb-list li {
+    margin: 0;
+    border-top: 1px solid var(--line-color);
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 16px 20px;
+  }
+
+  .gnb-list a::after {
+    display: none;
+  }
+
+  /* 휴대폰에서도 PC처럼 빵이 글자와 겹치게. 글자와 빵 모두 화면 너비(vw)에 맞춰 커짐 */
+  .hero {
+    display: block;
+    padding: 50px 0 20px;
+  }
+
+  .hero-title,
+  .hero-items {
+    font-size: 27vw;
+  }
+
+  .hero-title {
+    margin: 0 -10px; /* 글자를 더 크게 쓰려고 양옆 여백을 줄임 */
+  }
+
+  /* 버튼은 설명 오른쪽에 놓고, 자리가 좁으면(작은 휴대폰) 아래 줄로 내려감 */
+  .hero-bottom {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .hero-desc {
+    margin: 22px 24px 0 0;
+    font-size: 15px;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex: 1 1 250px;
+    margin-top: 22px;
+  }
+
+  .hero-btns .btn {
+    flex: 1;
+    margin: 0;
+    padding: 11px 0;
+    font-size: 15px;
+  }
+
+  .hero-btns .btn-line {
+    margin-left: 10px;
+  }
+
+  .hero-items {
+    top: 50px; /* .hero의 위 padding과 같게 해서 글자 첫 줄부터 시작 */
+    width: calc(100% - 20px);
+    height: auto;
+  }
+
+  /* 그림자가 섹션 아래에서 잘리지 않게 작게 */
+  .float-item img {
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.18));
+  }
+
+  .hero-items .item-1 {
+    top: 0.06em;
+    width: 0.95em;
+  }
+
+  .hero-items .item-2 {
+    top: 0.5em;
+  }
+
+  .hero-items .item-3 {
+    top: 0;
+    left: 1.93em;
+    width: 0.42em;
+  }
+
+  /* 글자 띠도 화면 너비에 맞춰 같이 작아지게 */
+  .marquee {
+    padding: 28px 0;
+  }
+
+  .marquee-line {
+    padding: 2vw 0;
+    transform: rotate(-1.5deg);
+  }
+
+  .marquee-line.reverse {
+    margin-top: 0;
+    transform: rotate(1.5deg);
+  }
+
+  .marquee-track span {
+    font-size: 4vw;
+  }
+
+  .bento {
+    gap: 12px;
+  }
+
+  .bento-photo {
+    height: 280px;
+  }
+
+  .bento-text {
+    display: block;
+  }
+
+  .bento-title {
+    margin-bottom: 16px;
+  }
+
+  .bento-num {
+    min-height: 160px;
+    padding: 22px 20px;
+  }
+
+  .bento-num strong {
+    font-size: min(13vw, 72px);
+    letter-spacing: -2px;
+  }
+
+  .bento-num span {
+    margin-left: 2px;
+    font-size: 18px;
+  }
+
+  .num-text {
+    font-size: 14px;
+  }
+
+  /* 왼쪽에는 숫자 카드 2개, 오른쪽에는 크루아상 카드를 두 줄 높이로 */
+  .bento-cut {
+    grid-column: 2;
+    grid-row: 3 / 5;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 12px;
+  }
+
+  .bento-cut img {
+    width: 85%;
+    max-width: 220px;
+    margin-bottom: 20px;
+  }
+
+  .bento-cut p {
+    font-size: min(5vw, 32px);
+    letter-spacing: -1px;
+    text-align: center;
+  }
+
+  .menu-head {
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .menu-card {
+    width: 260px;
+    height: 360px;
+  }
+
+  .menu-card img {
+    height: 180px;
+  }
+
+  /* 시간 아래에 설명이 오고, 빵 사진은 오른쪽 위로 */
+  .daily-item {
+    display: block;
+    padding: 24px 0 24px 50px;
+  }
+
+  .daily-item::before {
+    top: 34px;
+    margin-top: 0;
+  }
+
+  .daily-time {
+    width: auto;
+    margin-bottom: 14px;
+    font-size: 60px;
+    -webkit-text-stroke: 1.5px var(--dark-box-text);
+  }
+
+  .daily-item img {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 70px;
+    height: 70px;
+  }
+
+  /* 휴대폰에서는 두 장씩 두 줄로 */
+  .polaroid-list {
+    flex-wrap: wrap;
+    padding: 0 0 40px;
+  }
+
+  .polaroid {
+    width: 50%;
+    margin: 0 -2px 10px;
+    padding: 8px 8px 12px;
+  }
+
+  .polaroid:nth-child(even) {
+    top: 20px;
+  }
+
+  .polaroid-text {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .polaroid-like {
+    font-size: 12px;
+  }
+
+  .insta-tag {
+    font-size: min(3.5vw, 16px); /* 휴대폰에서도 한 줄에 들어가게 */
+  }
+
+  .visit-inner {
+    padding: 36px 24px;
+    border-radius: 10px;
+  }
+
+  .visit-img {
+    margin-top: 30px;
+  }
+
+  .visit-title {
+    margin-bottom: 24px;
+  }
+
+  /* 화면 너비에 맞춰 글자 크기가 바뀌어서 작은 휴대폰에서도 잘리지 않음 */
+  .footer-logo {
+    font-size: 15vw;
+    letter-spacing: -0.05em;
+  }
+
+  .footer-info {
+    display: block;
+  }
+
+  .footer-info p {
+    margin-bottom: 4px;
+  }
+
+  .sub-visual {
+    padding: 60px 0 40px;
+  }
+
+  .sub-title {
+    font-size: 56px;
+    letter-spacing: -2px;
+  }
+
+  .sub-desc {
+    font-size: 16px;
+  }
+
+  .sub-items .item-1 {
+    top: 6%;
+    right: 2%;
+    width: 105px;
+  }
+
+  .sub-items .item-2 {
+    display: none;
+  }
+
+  .contact-form {
+    padding: 28px 22px;
+    border-radius: 10px;
+  }
+
+  .top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+    font-size: 12px;
+  }
+}
+
+/* ===== 움직임 줄이기 설정을 켠 사용자 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
